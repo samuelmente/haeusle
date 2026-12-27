@@ -1,0 +1,123 @@
+.card {
+  --notice-ring: var(--surface);
+  --card-lift: var(--lift-m);
+  --card-rise: var(--lift-xs);
+  --card-release: var(--duration-release);
+  --card-release-ease: var(--ease-spring);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-height: var(--tap-target);
+  padding: var(--space-s) var(--space-m);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+  text-decoration-line: none;
+  box-shadow: 0 var(--card-lift) 0 var(--shadow);
+  transition:
+    translate var(--card-release) var(--card-release-ease),
+    box-shadow var(--card-release) var(--card-release-ease);
+
+  /* On touch screens :hover sticks after a tap */
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 calc(-1 * var(--card-rise));
+      box-shadow: 0 calc(var(--card-lift) + var(--card-rise)) 0 var(--shadow);
+    }
+  }
+
+  &:focus-visible:not([data-variant='row']) {
+    outline: none;
+    translate: 0 calc(-1 * var(--lift-m));
+    box-shadow: 0 calc(var(--card-lift) + var(--lift-m)) 0 var(--focus-edge);
+
+    @media (forced-colors: active) {
+      border-color: Highlight;
+    }
+  }
+
+  &:active {
+    --card-release: var(--duration-fast);
+    --card-release-ease: var(--ease-out);
+
+    translate: 0 var(--card-lift);
+    box-shadow: 0 0 0 var(--shadow);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --card-release: var(--duration-fast);
+    --card-release-ease: var(--ease-out);
+  }
+
+  /* Without lift the card's hover and press do nothing, IconTile sinks instead */
+  &[data-variant='row'] {
+    --card-lift: 0px;
+    --card-rise: 0px;
+
+    --notice-ring: var(--bg);
+
+    padding-block: var(--space-m);
+    padding-inline: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+
+    & + & {
+      border-block-start: var(--border-width) solid var(--divider);
+    }
+
+    &:focus-visible {
+      outline: var(--border-width) solid var(--ink);
+      outline-offset: var(--border-width);
+    }
+
+    &:active {
+      --tile-press: var(--lift-xs);
+      --tile-release: var(--duration-fast);
+      --tile-release-ease: var(--ease-out);
+    }
+  }
+
+  &[data-variant='tile'] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
+    min-height: calc(2 * var(--tap-target));
+    padding: var(--space-m);
+    border-color: var(--control-line);
+  }
+}
+
+.glyph {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.text {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.title {
+  composes: title from '../../../styles/rows.module.css';
+}
+
+.detail {
+  composes: detail from '../../../styles/rows.module.css';
+}
+
+.count {
+  composes: amount from '../../../styles/rows.module.css';
+}
+
+.arrow {
+  display: flex;
+  color: var(--muted);
+}

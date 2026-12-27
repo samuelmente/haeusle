@@ -1,0 +1,21 @@
+.row {
+  composes: dividedRow from '../../../styles/rows.module.css';
+
+  /* Doubled to outrank the composed row, which the build puts after it */
+  && {
+    padding-block: var(--space-m);
+  }
+}
+
+.text {
+  composes: text from '../../../styles/rows.module.css';
+}
+
+.name {
+  composes: title from '../../../styles/rows.module.css';
+  font-size: var(--text-l);
+}
+
+.count {
+  composes: detail from '../../../styles/rows.module.css';
+}

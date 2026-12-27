@@ -1,0 +1,31 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  cursor: pointer;
+}
+
+.lead {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.text {
+  composes: text from '../../../styles/rows.module.css';
+}
+
+.label {
+  composes: title from '../../../styles/rows.module.css';
+}
+
+.note {
+  composes: detail from '../../../styles/rows.module.css';
+}
+
+.row + .row {
+  padding-block-start: var(--space-m);
+  border-block-start: var(--border-width) solid var(--divider);
+}

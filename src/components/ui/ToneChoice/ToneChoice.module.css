@@ -1,0 +1,10 @@
+.swatch {
+  composes: tone from '../../../styles/tones.module.css';
+
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border-radius: calc(var(--radius-m) - var(--border-width));
+  background: var(--tone-fill);
+  color: var(--tone-ink);
+}

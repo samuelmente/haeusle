@@ -1,0 +1,45 @@
+.number {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  --rolling-number-direction: 1;
+
+  &[data-direction='down'] {
+    --rolling-number-direction: -1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --rolling-number-direction: 0;
+  }
+}
+
+.slot {
+  display: inline-grid;
+  overflow: clip;
+}
+
+.digit {
+  grid-area: 1 / 1;
+
+  &[data-rolls='true'] {
+    animation: roll-in var(--duration-medium) var(--ease-out) both;
+  }
+}
+
+.leaving {
+  grid-area: 1 / 1;
+  animation: roll-out var(--duration-exit) var(--ease-in) forwards;
+}
+
+@keyframes roll-in {
+  from {
+    translate: 0 calc(var(--rolling-number-direction) * 100%);
+    opacity: 0;
+  }
+}
+
+@keyframes roll-out {
+  to {
+    translate: 0 calc(var(--rolling-number-direction) * -100%);
+    opacity: 0;
+  }
+}

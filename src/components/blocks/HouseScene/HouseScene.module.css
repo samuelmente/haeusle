@@ -1,0 +1,384 @@
+.scene {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border: var(--border-width) solid var(--line);
+  /* Corner radius of the home screen app icon */
+  border-radius: 22.37%;
+  box-shadow: var(--edge-m);
+  overflow: hidden;
+  --scene-delay: 1;
+  --scene-duration: 1;
+  animation: pop calc(0.35s * var(--scene-duration)) cubic-bezier(0.3, 1.4, 0.6, 1) both;
+
+  &[data-pace='short'] {
+    --scene-delay: 0.6;
+    --scene-duration: 0.9;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & * {
+      animation: none !important;
+    }
+  }
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+
+  &[data-layer='night'] {
+    animation: fade calc(1.8s * var(--scene-duration)) calc(0.8s * var(--scene-delay)) ease-in-out
+      both;
+
+    .scene[data-pace='short'] & {
+      animation: none;
+    }
+  }
+
+  & svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* ---------- Build-up ---------- */
+
+  & [data-part] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  & [data-part='ground'] {
+    animation: rise calc(0.35s * var(--scene-duration)) calc(0.1s * var(--scene-delay))
+      cubic-bezier(0.3, 1.3, 0.6, 1) both;
+  }
+
+  & [data-part='nb-l'] {
+    animation: grow calc(0.4s * var(--scene-duration)) calc(0.25s * var(--scene-delay))
+      cubic-bezier(0.3, 1.5, 0.6, 1) both;
+  }
+
+  & [data-part='nb-r'] {
+    animation: grow calc(0.4s * var(--scene-duration)) calc(0.33s * var(--scene-delay))
+      cubic-bezier(0.3, 1.5, 0.6, 1) both;
+  }
+
+  & [data-part='body'] {
+    animation: grow calc(0.4s * var(--scene-duration)) calc(0.45s * var(--scene-delay))
+      cubic-bezier(0.3, 1.4, 0.6, 1) both;
+  }
+
+  & [data-part='roof'] {
+    animation: drop calc(0.45s * var(--scene-duration)) calc(0.68s * var(--scene-delay))
+      cubic-bezier(0.3, 1.5, 0.55, 1) both;
+  }
+
+  & [data-part='chimney'] {
+    animation: grow calc(0.3s * var(--scene-duration)) calc(0.95s * var(--scene-delay))
+      cubic-bezier(0.3, 1.6, 0.6, 1) both;
+  }
+
+  & [data-part='tree'] {
+    animation: grow calc(0.45s * var(--scene-duration)) calc(1s * var(--scene-delay))
+      cubic-bezier(0.3, 1.6, 0.6, 1) both;
+  }
+
+  & [data-part='vine'] {
+    animation: grow calc(0.5s * var(--scene-duration)) calc(1.12s * var(--scene-delay))
+      cubic-bezier(0.3, 1.3, 0.6, 1) both;
+  }
+
+  & [data-part='drift'] {
+    animation: grow calc(0.4s * var(--scene-duration)) calc(1.35s * var(--scene-delay))
+      cubic-bezier(0.3, 1.4, 0.6, 1) both;
+  }
+
+  & [data-part='lit'] {
+    animation: light calc(0.3s * var(--scene-duration)) calc(1.25s * var(--scene-delay))
+      steps(1, end) both;
+  }
+
+  & [data-part='gable'] {
+    transform-origin: 50% 50%;
+    animation: pop calc(0.3s * var(--scene-duration)) calc(1.3s * var(--scene-delay))
+      cubic-bezier(0.3, 1.8, 0.6, 1) both;
+  }
+
+  /* ---------- Smoke, moon, stars, snow ---------- */
+
+  & [data-part='smoke'] polygon {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: puff 2.1s ease-out infinite;
+  }
+
+  & [data-part='smoke'] [data-part='p1'] {
+    animation-delay: calc(1.7s * var(--scene-delay));
+  }
+
+  & [data-part='smoke'] [data-part='p2'] {
+    animation-delay: calc(2.4s * var(--scene-delay));
+  }
+
+  & [data-part='smoke'] [data-part='p3'] {
+    animation-delay: calc(3.1s * var(--scene-delay));
+  }
+
+  & [data-part='moon'] {
+    transform-origin: 50% 50%;
+    animation: moonrise calc(1.8s * var(--scene-duration)) calc(1.1s * var(--scene-delay))
+      cubic-bezier(0.2, 0.8, 0.3, 1) both;
+
+    .scene[data-pace='short'] & {
+      animation: none;
+    }
+  }
+
+  & [data-part='star'] {
+    transform-origin: 50% 50%;
+    animation: twinkle 2.6s calc(2s * var(--scene-delay)) ease-in-out infinite;
+  }
+
+  & [data-part='star']:nth-child(2n) {
+    animation-delay: calc(2.7s * var(--scene-delay));
+  }
+
+  & [data-part='star']:nth-child(3n) {
+    animation-delay: calc(2.3s * var(--scene-delay));
+  }
+
+  & [data-part='flakes'] circle {
+    animation: fall linear infinite;
+
+    &:nth-child(1) {
+      animation-duration: 5.5s;
+      animation-delay: -1.1s;
+      --dx: 1.8px;
+    }
+
+    &:nth-child(2) {
+      animation-duration: 4.7s;
+      animation-delay: -3.8s;
+      --dx: -1.6px;
+    }
+
+    &:nth-child(3) {
+      animation-duration: 4.7s;
+      animation-delay: -3.6s;
+      --dx: -5.6px;
+    }
+
+    &:nth-child(4) {
+      animation-duration: 5.8s;
+      animation-delay: -0.5s;
+      --dx: -4.9px;
+    }
+
+    &:nth-child(5) {
+      animation-duration: 5.8s;
+      animation-delay: -5.8s;
+      --dx: -4.5px;
+    }
+
+    &:nth-child(6) {
+      animation-duration: 5.2s;
+      animation-delay: -4.4s;
+      --dx: 5.4px;
+    }
+
+    &:nth-child(7) {
+      animation-duration: 6.2s;
+      animation-delay: -2.8s;
+      --dx: 5.7px;
+    }
+
+    &:nth-child(8) {
+      animation-duration: 4.6s;
+      animation-delay: -6s;
+      --dx: -2.5px;
+    }
+
+    &:nth-child(9) {
+      animation-duration: 4.9s;
+      animation-delay: -0.8s;
+      --dx: -2.3px;
+    }
+
+    &:nth-child(10) {
+      animation-duration: 6.9s;
+      animation-delay: -1.3s;
+      --dx: 1px;
+    }
+
+    &:nth-child(11) {
+      animation-duration: 6.4s;
+      animation-delay: -2.6s;
+      --dx: 0.6px;
+    }
+
+    &:nth-child(12) {
+      animation-duration: 4.7s;
+      animation-delay: -0.4s;
+      --dx: -3.5px;
+    }
+
+    &:nth-child(13) {
+      animation-duration: 6.5s;
+      animation-delay: -3s;
+      --dx: -2.2px;
+    }
+
+    &:nth-child(14) {
+      animation-duration: 6.3s;
+      animation-delay: -3.2s;
+      --dx: -2.4px;
+    }
+
+    &:nth-child(15) {
+      animation-duration: 6.9s;
+      animation-delay: -4.9s;
+      --dx: -3.1px;
+    }
+
+    &:nth-child(16) {
+      animation-duration: 6.2s;
+      animation-delay: -3.7s;
+      --dx: 4.5px;
+    }
+
+    &:nth-child(17) {
+      animation-duration: 6.7s;
+      animation-delay: -2s;
+      --dx: 5.8px;
+    }
+
+    &:nth-child(18) {
+      animation-duration: 4.9s;
+      animation-delay: -2.9s;
+      --dx: 3.1px;
+    }
+
+    &:nth-child(19) {
+      animation-duration: 5s;
+      animation-delay: -3.4s;
+      --dx: -5.5px;
+    }
+
+    &:nth-child(20) {
+      animation-duration: 6.5s;
+      animation-delay: -5.4s;
+      --dx: 0.9px;
+    }
+
+    &:nth-child(21) {
+      animation-duration: 7.1s;
+      animation-delay: -2.2s;
+      --dx: 2.3px;
+    }
+
+    &:nth-child(22) {
+      animation-duration: 6.3s;
+      animation-delay: -4.1s;
+      --dx: -0.5px;
+    }
+  }
+
+  & [data-part='bulb'] {
+    animation: blink 1.8s calc(1.6s * var(--scene-delay)) ease-in-out infinite;
+  }
+
+  & [data-part='bulb']:nth-child(3n + 2) {
+    animation-delay: calc(2.2s * var(--scene-delay));
+  }
+
+  & [data-part='bulb']:nth-child(3n) {
+    animation-delay: calc(2.8s * var(--scene-delay));
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes puff {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(5px, -16px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes moonrise {
+  from {
+    transform: translateY(14px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    transform: scale(0.45);
+    opacity: 0.5;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--dx), 108px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.45;
+  }
+}

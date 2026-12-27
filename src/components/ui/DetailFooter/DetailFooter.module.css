@@ -1,0 +1,7 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding-block-start: var(--space-l);
+  border-block-start: var(--border-width) solid var(--divider);
+}

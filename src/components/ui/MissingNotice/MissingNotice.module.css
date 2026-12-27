@@ -1,0 +1,7 @@
+.title {
+  font-size: var(--text-xl);
+}
+
+.text {
+  color: var(--muted);
+}

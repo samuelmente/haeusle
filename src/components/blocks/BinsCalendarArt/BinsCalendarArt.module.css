@@ -1,0 +1,20 @@
+/* The sheet's stroke reaches above the viewBox */
+.art {
+  overflow: visible;
+}
+
+.sheet {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.top {
+  fill: var(--accent);
+}
+
+.lines {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}

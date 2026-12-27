@@ -1,0 +1,21 @@
+# Only paths copied by this Dockerfile belong in its build context.
+*
+!package.json
+!package-lock.json
+!jobs/package.json
+!src/lib
+!src/data/pocketbase-types.ts
+!jobs/src
+!THIRD-PARTY-NOTICES.md
+
+**/__tests__
+**/.env
+**/.env.*
+**/*.local
+**/*.local.json
+**/pb_data
+**/.pocketbase
+**/.git
+**/node_modules
+**/logs
+**/*.log

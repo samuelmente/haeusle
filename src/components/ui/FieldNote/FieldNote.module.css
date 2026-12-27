@@ -1,0 +1,19 @@
+.note {
+  composes: error from '../../../styles/inputs.module.css';
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-family: var(--font-body);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-none);
+
+  &[data-kind='hint'] {
+    color: var(--muted);
+    font-weight: var(--weight-regular);
+  }
+
+  &[data-kind='met'] {
+    color: var(--ink);
+  }
+}

@@ -1,0 +1,67 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.fields {
+  --fields-shake: calc(1.5 * var(--space-xs));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+
+  &[data-shake='true'] {
+    animation: shake var(--duration-slow) ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+.error {
+  color: var(--danger-text);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}
+
+.help {
+  align-self: center;
+  text-align: center;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--tap-target);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  text-decoration-line: underline;
+  list-style: none;
+  cursor: pointer;
+}
+
+.helpText {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+@keyframes shake {
+  20% {
+    translate: calc(-1 * var(--fields-shake)) 0;
+  }
+
+  40% {
+    translate: calc(0.8 * var(--fields-shake)) 0;
+  }
+
+  60% {
+    translate: calc(-0.5 * var(--fields-shake)) 0;
+  }
+
+  80% {
+    translate: calc(0.33 * var(--fields-shake)) 0;
+  }
+}

@@ -1,0 +1,34 @@
+/* Without data-tone the tone is sky */
+.tone {
+  --tone-fill: var(--sky);
+  --tone-ink: var(--on-fill);
+  --tone-soft: var(--sky-soft);
+
+  &[data-tone='brick'] {
+    --tone-fill: var(--brick);
+    --tone-soft: var(--brick-soft);
+  }
+
+  &[data-tone='honey'] {
+    --tone-fill: var(--honey);
+    --tone-soft: var(--honey-soft);
+  }
+
+  &[data-tone='sage'] {
+    --tone-fill: var(--sage);
+    --tone-soft: var(--sage-soft);
+  }
+
+  /* Ink is hard to read on --berry in light mode and on --berry-soft in dark mode */
+  &[data-tone='berry'] {
+    --tone-fill: light-dark(var(--berry-soft), var(--berry));
+    --tone-soft: var(--berry-soft);
+  }
+
+  /* Dark ink is hard to read on --linen in dark mode */
+  &[data-tone='linen'] {
+    --tone-fill: var(--linen);
+    --tone-ink: var(--ink);
+    --tone-soft: var(--linen-soft);
+  }
+}

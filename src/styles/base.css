@@ -1,0 +1,174 @@
+/* CSS modules stay unlayered and always beat reset and base */
+
+@layer reset, base;
+
+/* ---------- Reset ---------- */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  /* Without bullets Safari stops announcing a list, so every list sets role="list" */
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  fieldset {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    &[data-theme='light'] {
+      color-scheme: light;
+    }
+
+    &[data-theme='dark'] {
+      color-scheme: dark;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    /* No bottom padding here, the tab bar and the sheet add their own */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--text-m);
+    line-height: var(--leading-normal);
+    font-variant-numeric: tabular-nums;
+    text-underline-offset: var(--space-xs);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input,
+  textarea,
+  select {
+    /* The iPhone zooms in on focus below 16px */
+    font-size: max(1em, var(--text-m));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-s);
+    text-wrap: balance;
+  }
+
+  legend {
+    margin-block-end: var(--space-s);
+    padding: 0;
+    font-size: var(--text-s);
+    font-weight: var(--weight-bold);
+  }
+
+  *,
+  ::before,
+  ::after {
+    text-decoration-thickness: var(--border-width);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a[data-link='quiet'] {
+    text-decoration-line: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-line: underline;
+      }
+    }
+  }
+
+  :focus-visible {
+    outline: var(--border-width) solid var(--focus-ring);
+    outline-offset: var(--border-width);
+  }
+
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  dialog {
+    --backdrop-enter: var(--duration-medium);
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    /* Without overflow, ::backdrop ignores overscroll-behavior */
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: transparent;
+    transition:
+      background var(--duration-dialog-exit) linear,
+      overlay var(--duration-dialog-exit),
+      display var(--duration-dialog-exit);
+    transition-behavior: allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    background: var(--backdrop);
+    transition:
+      background var(--backdrop-enter) linear,
+      overlay var(--backdrop-enter),
+      display var(--backdrop-enter);
+
+    @starting-style {
+      background: transparent;
+    }
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--duration-medium);
+
+    /* Not animation: none, old and new inherit the duration for their cross-fade */
+    @media (prefers-reduced-motion: reduce) {
+      animation-name: none;
+    }
+  }
+}

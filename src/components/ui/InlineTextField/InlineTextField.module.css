@@ -1,0 +1,44 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.field {
+  display: flex;
+  align-items: start;
+  gap: var(--space-xs);
+  cursor: text;
+}
+
+.input {
+  display: block;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  resize: none;
+  cursor: text;
+  field-sizing: content;
+
+  &:focus-visible {
+    outline-offset: var(--space-xs);
+  }
+}
+
+.pencil {
+  display: flex;
+  flex: none;
+  margin-block-start: calc((1lh - var(--icon-s)) / 2);
+  color: var(--muted);
+
+  .field:focus-within & {
+    visibility: hidden;
+  }
+}

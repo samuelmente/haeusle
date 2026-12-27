@@ -1,0 +1,46 @@
+/* Shared by the cards for a new version: the one in this version and the update */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: var(--space-2xs) var(--space-s);
+  border: var(--border-width) solid var(--accent-edge);
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-heavy);
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.detail {
+  composes: detail from './rows.module.css';
+}
+
+.groupTitle {
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  letter-spacing: inherit;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-inline-start: var(--space-xl);
+  list-style: disc;
+}

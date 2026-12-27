@@ -1,0 +1,27 @@
+.dot {
+  --dot-size: 16px;
+  --dot-offset: -6px;
+  --dot-offset-end: -6px;
+
+  display: block;
+  flex-shrink: 0;
+  inline-size: var(--dot-size);
+  block-size: var(--dot-size);
+  border: var(--border-width) solid var(--accent-edge);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+
+  &[data-size='s'] {
+    --dot-size: 12px;
+    --dot-offset: -4px;
+    --dot-offset-end: -8px;
+  }
+
+  /* The ring keeps the dot apart from the frame it sits on, in the colour behind it */
+  &[data-placement='corner'] {
+    position: absolute;
+    inset-block-start: var(--dot-offset);
+    inset-inline-end: var(--dot-offset-end);
+    outline: var(--border-width) solid var(--notice-ring, var(--bg));
+  }
+}

@@ -1,0 +1,20 @@
+.field {
+  composes: focusLift raisedField from '../../../styles/inputs.module.css';
+  --focus-lift-edge: var(--lift-m);
+
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+}
+
+.time {
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.input {
+  composes: cover from '../../../styles/inputs.module.css';
+}

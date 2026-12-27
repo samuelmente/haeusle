@@ -1,0 +1,17 @@
+/* Slides in from above, the composing class sets --appearing-shift */
+.appearing {
+  transition:
+    opacity var(--duration-medium) linear,
+    translate var(--duration-medium) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  /* Not a shift of 0 for reduced motion, the composing class would win over it in the dev server */
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      translate: 0 calc(-1 * var(--appearing-shift));
+    }
+  }
+}

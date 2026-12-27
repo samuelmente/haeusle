@@ -1,0 +1,9 @@
+.bin {
+  inline-size: auto;
+  block-size: var(--tap-target);
+
+  /* The wheel has the colour of ink and would vanish on a chosen tile */
+  :where(label:has(:checked)) & {
+    --bin-wheel: var(--ink-inverse);
+  }
+}

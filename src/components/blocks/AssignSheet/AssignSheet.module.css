@@ -1,0 +1,17 @@
+.form {
+  composes: form from '../../../styles/dialogs.module.css';
+}
+
+/* ---------- List ---------- */
+
+/* Scrolls on its own, so the buttons stay in view */
+.list {
+  max-block-size: 55dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block: var(--border-width) solid var(--divider);
+}
+
+.item + .item {
+  border-block-start: var(--border-width) solid var(--divider);
+}

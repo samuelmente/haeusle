@@ -1,0 +1,129 @@
+.checkbox {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--tap-target);
+  block-size: var(--tap-target);
+  flex-shrink: 0;
+
+  /* The box sits on the edge, the tap target reaches past it */
+  &[data-edge='flush'] {
+    margin-inline-start: calc(-1 * var(--checkbox-bleed));
+  }
+}
+
+.input {
+  composes: cover from '../../../styles/inputs.module.css';
+  appearance: none;
+}
+
+.box {
+  --checkbox-fill: var(--field);
+  --checkbox-line: var(--control-line);
+  --checkbox-lift: var(--lift-xs);
+  --checkbox-sink: 0px;
+  --checkbox-mark: 1.05;
+
+  display: grid;
+  place-items: center;
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
+  border: var(--border-width) solid var(--checkbox-line);
+  border-radius: var(--radius-s);
+  background: var(--checkbox-fill);
+  color: var(--on-fill);
+  box-shadow: 0 var(--checkbox-lift) 0 var(--shadow);
+  translate: 0 var(--checkbox-sink);
+  pointer-events: none;
+  transition:
+    background var(--duration-medium) linear,
+    border-color var(--duration-medium) linear,
+    box-shadow var(--duration-slow) var(--ease-spring),
+    translate var(--duration-slow) var(--ease-spring);
+
+  /* Keeps its outline in dark mode, unlike other filled elements */
+  .input:checked + & {
+    --checkbox-fill: var(--done);
+    --checkbox-lift: 0px;
+    --checkbox-sink: var(--lift-xs);
+    --checkbox-mark: 0;
+  }
+
+  .input:active + & {
+    --checkbox-lift: 0px;
+    --checkbox-sink: var(--lift-xs);
+
+    transition:
+      background var(--duration-medium) linear,
+      border-color var(--duration-medium) linear,
+      box-shadow var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out);
+  }
+
+  &[data-pop='true'] {
+    animation: pop 450ms ease-out;
+
+    /* Must still animate: Checkbox removes data-pop on animationend */
+    @media (prefers-reduced-motion: reduce) {
+      animation-name: rest;
+    }
+  }
+
+  .input:focus-visible:not(:checked) + & {
+    --checkbox-lift: calc(var(--lift-xs) + var(--lift-m));
+    --checkbox-sink: calc(-1 * var(--lift-m));
+    box-shadow: 0 var(--checkbox-lift) 0 var(--focus-edge);
+
+    @media (forced-colors: active) {
+      border-color: Highlight;
+    }
+  }
+
+  .input:focus-visible:checked + & {
+    outline: var(--border-width) solid var(--ink);
+    outline-offset: var(--border-width);
+  }
+}
+
+.mark {
+  inline-size: calc(var(--checkbox-size) - 3 * var(--space-xs));
+  block-size: calc(var(--checkbox-size) - 3 * var(--space-xs));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* The gap must be longer than the line, otherwise the next dash's round cap shows as a dot */
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: var(--checkbox-mark);
+  transition: stroke-dashoffset var(--duration-exit) var(--ease-in);
+
+  .input:checked + .box & {
+    transition: stroke-dashoffset var(--duration-slow) var(--ease-out) var(--duration-fast);
+  }
+}
+
+@keyframes pop {
+  0% {
+    scale: 0.9;
+  }
+
+  45% {
+    scale: 1.08;
+  }
+
+  75% {
+    scale: 0.98;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+/* Only marks the time of the pop */
+@keyframes rest {
+  to {
+    scale: 1;
+  }
+}

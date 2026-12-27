@@ -1,0 +1,30 @@
+.mark {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-inline-size: 16px;
+  block-size: 16px;
+  flex-shrink: 0;
+
+  &[data-priority='high'] {
+    --gable-fill: var(--priority-high);
+  }
+
+  &[data-priority='medium'] {
+    --gable-fill: var(--priority-medium);
+  }
+}
+
+/* ---------- Gable ---------- */
+
+.gable {
+  composes: gable from '../../../styles/marks.module.css';
+
+  inline-size: 12px;
+  block-size: 12px;
+
+  .mark[data-priority='high'] & {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+}

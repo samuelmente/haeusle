@@ -1,0 +1,40 @@
+.field {
+  composes: field from '../../../styles/inputs.module.css';
+}
+
+.label {
+  composes: fieldLabel from '../../../styles/inputs.module.css';
+}
+
+.box {
+  composes: fieldBox from '../../../styles/inputs.module.css';
+
+  &[data-width='short'] {
+    max-inline-size: var(--short-field-width);
+  }
+
+  &:has(.input[data-type='initials']) {
+    background: var(--bg);
+  }
+}
+
+.input {
+  composes: fieldInput from '../../../styles/inputs.module.css';
+
+  &[data-type='initials'] {
+    font-family: var(--font-display);
+    font-size: var(--text-l);
+    font-weight: var(--weight-heavy);
+    text-align: center;
+  }
+
+  &[data-type='multiline'] {
+    min-block-size: calc(2lh + 2 * var(--space-m));
+    field-sizing: content;
+    resize: none;
+
+    &[data-height='tall'] {
+      min-block-size: calc(3lh + 2 * var(--space-m));
+    }
+  }
+}

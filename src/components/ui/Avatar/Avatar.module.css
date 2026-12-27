@@ -1,0 +1,46 @@
+.avatar {
+  composes: tone from '../../../styles/tones.module.css';
+  --avatar-diameter: var(--avatar-size);
+  --avatar-border-width: var(--border-width);
+
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--avatar-diameter);
+  block-size: var(--avatar-diameter);
+  flex-shrink: 0;
+  border: var(--avatar-border-width) solid var(--line-filled);
+  border-radius: var(--radius-full);
+  background: var(--tone-fill);
+  color: var(--tone-ink);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-heavy);
+  line-height: var(--leading-none);
+
+  &[data-size='small'] {
+    --avatar-diameter: var(--avatar-size-small);
+    --avatar-border-width: var(--border-width-s);
+  }
+
+  &[data-size='large'] {
+    --avatar-diameter: var(--avatar-size-large);
+
+    font-size: var(--text-s);
+  }
+
+  &[data-size='profile'] {
+    --avatar-diameter: var(--avatar-size-profile);
+
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+  }
+
+  /* ---------- Empty ---------- */
+
+  &[data-variant='empty'] {
+    border-style: dashed;
+    border-color: var(--avatar-dashed, var(--line-dashed));
+    /* A currentcolor passed in --avatar-dashed resolves here, so it must be the parent's text colour */
+    color: inherit;
+    background: transparent;
+  }
+}

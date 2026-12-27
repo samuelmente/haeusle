@@ -1,0 +1,40 @@
+.backup {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-m);
+  row-gap: var(--space-2xs);
+}
+
+.title {
+  composes: title from '../../styles/rows.module.css';
+
+  grid-column: 2;
+}
+
+.detail {
+  composes: detail from '../../styles/rows.module.css';
+
+  grid-column: 2;
+}
+
+.diagnosis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.note {
+  composes: detail from '../../styles/rows.module.css';
+}
+
+.copied {
+  padding: var(--space-m);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,102 @@
+.wordmark {
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-heavy);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-l);
+  --wordmark-rise: 0.5em;
+  --wordmark-dot-scale: 0;
+  --wordmark-start: 1s;
+  --wordmark-duration: 1;
+
+  &[data-pace='short'] {
+    --wordmark-start: 0.35s;
+    --wordmark-duration: 0.9;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --wordmark-rise: 0;
+    --wordmark-dot-scale: 1;
+  }
+}
+
+.letter {
+  display: inline-block;
+  animation: letter calc(0.4s * var(--wordmark-duration))
+    calc(var(--wordmark-start) + (var(--wordmark-index) - 1) * 50ms) cubic-bezier(0.3, 1.4, 0.6, 1)
+    both;
+
+  &:nth-child(1) {
+    --wordmark-index: 1;
+  }
+
+  &:nth-child(2) {
+    --wordmark-index: 2;
+  }
+
+  &:nth-child(3) {
+    --wordmark-index: 3;
+  }
+
+  &:nth-child(4) {
+    --wordmark-index: 4;
+  }
+
+  &:nth-child(5) {
+    --wordmark-index: 5;
+  }
+
+  &:nth-child(6) {
+    --wordmark-index: 6;
+  }
+}
+
+.umlaut {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.dot {
+  composes: gable from '../../../styles/marks.module.css';
+  --gable-fill: var(--accent);
+  --gable-line: transparent;
+
+  inset-block-start: -0.02em;
+  inline-size: 0.2em;
+  block-size: 0.2em;
+  animation: dot calc(0.3s * var(--wordmark-duration)) calc(var(--wordmark-start) + 0.5s)
+    cubic-bezier(0.3, 1.8, 0.6, 1) both;
+
+  /* The composed gable sets position: relative after this file */
+  .umlaut & {
+    position: absolute;
+  }
+
+  &:first-of-type {
+    inset-inline-end: 50%;
+    margin-inline-end: 0.02em;
+  }
+
+  &:last-of-type {
+    inset-inline-start: 50%;
+    margin-inline-start: 0.02em;
+    animation-delay: calc(var(--wordmark-start) + 0.58s);
+  }
+}
+
+@keyframes letter {
+  from {
+    translate: 0 var(--wordmark-rise);
+    opacity: 0;
+  }
+}
+
+@keyframes dot {
+  from {
+    scale: var(--wordmark-dot-scale);
+    opacity: 0;
+  }
+}

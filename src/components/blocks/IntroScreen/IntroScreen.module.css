@@ -1,0 +1,24 @@
+.intro {
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  /* Rows that glide underneath get their own layer, unnamed the intro would lie below them */
+  view-transition-name: intro;
+}
+
+.open {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  /* The only control and as large as the screen, Safari would frame it on every start */
+  outline: none;
+}

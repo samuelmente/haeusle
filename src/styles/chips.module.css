@@ -1,0 +1,20 @@
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-block-size: var(--chip-size);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-none);
+
+  /* The field inside needs z-index: 1 above this, or a tap lands on the label and misses it */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc((100% - var(--tap-target)) / 2) 0;
+  }
+}

@@ -1,0 +1,83 @@
+/* Buttons that do not fit beside the title's longest word wrap above it, so flex-end is the top */
+.header {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: flex-end;
+  align-self: stretch;
+  gap: var(--space-m);
+}
+
+.heading {
+  display: flex;
+  flex: 1 1 min-content;
+  align-items: flex-start;
+  gap: var(--space-l);
+  min-inline-size: 0;
+
+  &[data-leading-align='center'] {
+    align-items: center;
+  }
+
+  &[data-leading-position='above'] {
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+}
+
+.body {
+  display: flex;
+  flex: auto;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-inline-size: 0;
+
+  .heading[data-leading-position='above'] > & {
+    align-self: stretch;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+
+  .heading[data-leading-position='above'] & {
+    gap: var(--space-s);
+  }
+}
+
+.title {
+  font-size: var(--text-2xl);
+  letter-spacing: var(--tracking-m);
+
+  &[data-size='medium'] {
+    font-size: var(--text-xl);
+    letter-spacing: var(--tracking-s);
+  }
+}
+
+.note {
+  /* Only the title decides whether the buttons fit beside it */
+  contain: inline-size;
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+
+  &[data-size='small'] {
+    font-size: var(--text-s);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-tight);
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-s);
+  margin-inline-start: auto;
+}

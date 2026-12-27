@@ -1,0 +1,8 @@
+.filters {
+  display: grid;
+  gap: var(--space-m);
+}
+
+ul:not(:empty) + .older {
+  border-block-start: var(--border-width) solid var(--divider);
+}

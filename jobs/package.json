@@ -1,0 +1,15 @@
+{
+  "name": "@haeusle/jobs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-eventsource --env-file=.env.local --watch src/main.ts",
+    "start": "node --experimental-eventsource src/main.ts"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0",
+    "node-html-parser": "^9.0.7",
+    "pocketbase": "^0.29.0",
+    "web-push": "^4.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+.emphasis {
+  &[data-tone] {
+    font-weight: var(--weight-heavy);
+  }
+
+  &[data-tone='urgent'] {
+    color: var(--danger-text);
+  }
+
+  &[data-tone='soon'] {
+    color: var(--done-text);
+  }
+
+  &[data-tone='notice'] {
+    color: var(--active-text);
+  }
+}

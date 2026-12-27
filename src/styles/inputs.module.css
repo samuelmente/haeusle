@@ -1,0 +1,208 @@
+/* Safari keeps the native size in the top left corner. inset alone does not stretch it */
+.cover {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bareButton {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The fields of a page form keep the spacing of the page */
+.pageForm {
+  display: contents;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.fieldLabel {
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}
+
+/* The frame around a typed field and its input, it lifts on focus of the input alone */
+.fieldBox {
+  --field-line: var(--control-line);
+
+  display: flex;
+  align-items: center;
+  border: var(--border-width) solid var(--field-line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: 0 var(--lift-s) 0 var(--field-line);
+  transition:
+    border-color var(--duration-medium) linear,
+    translate var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+
+  &[data-invalid='true'] {
+    --field-line: var(--danger-text);
+  }
+
+  &:has(.fieldInput:focus-visible) {
+    translate: 0 calc(-1 * var(--lift-m));
+    box-shadow: 0 calc(var(--lift-s) + var(--lift-m)) 0 var(--focus-edge);
+
+    @media (forced-colors: active) {
+      border-color: Highlight;
+    }
+  }
+}
+
+.fieldInput {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--tap-target);
+  padding: var(--space-m);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+}
+
+.error {
+  color: var(--danger-text);
+  font-size: var(--text-s);
+  font-weight: var(--weight-semibold);
+}
+
+/* A box on an edge, for fields and the toast */
+.raisedBox {
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--edge-m);
+}
+
+/* Before focusLift and chosen, which change its edge */
+.raisedField {
+  composes: raisedBox;
+  min-block-size: var(--tap-target);
+  border-color: var(--control-line);
+  transition:
+    translate var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+/* Elements with an edge lift on focus and color their edge. A chosen one sits in its edge and keeps the ring. No default edge, it would win over the composing class */
+/* Safari gives date and time fields no :focus-visible, they lift on any focus like text fields */
+.focusLift:has(:focus-visible, input:is([type='date'], [type='time']):focus):not(
+    :has(:checked),
+    [aria-pressed='true'],
+    [data-active='true']
+  ),
+/* The segmented control lifts as a whole, its chosen segment does not sit in the edge */
+.focusLiftWhole:has(:focus-visible) {
+  translate: 0 calc(-1 * var(--lift-m));
+  box-shadow: 0 calc(var(--focus-lift-edge) + var(--lift-m)) 0 var(--focus-edge);
+
+  /* Forced colors drop the edge, the contour in Highlight shows focus instead */
+  @media (forced-colors: active) {
+    border-color: Highlight;
+  }
+}
+
+/* A contour in Highlight would merge with the fill of the chosen segment */
+.focusLiftWhole:has(:focus-visible) {
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+    outline: var(--border-width) solid var(--focus-ring);
+    outline-offset: var(--border-width);
+  }
+}
+
+/* A chosen radio, toggle or field sits in its edge, filled in ink. No default depth, it would win over the composing class */
+.chosen {
+  &:is(:has(:checked), [aria-pressed='true'], [data-active='true']) {
+    border-color: var(--line-filled);
+    background: var(--ink);
+    color: var(--ink-inverse);
+    box-shadow: none;
+    translate: 0 var(--chosen-depth);
+
+    /* Without forced-color-adjust the browser lays a plate in Canvas behind the text */
+    @media (forced-colors: active) {
+      --gable-line: HighlightText;
+
+      forced-color-adjust: none;
+      border-color: transparent;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}
+
+/* Sinks into its edge on press and choice, with reduced motion too */
+.press {
+  transition:
+    background var(--duration-fast) linear,
+    color var(--duration-fast) linear,
+    border-color var(--duration-fast) linear,
+    box-shadow var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+/* A radio as a tile with an edge, like the bin colours */
+.tile {
+  composes: focusLift chosen press;
+  --focus-lift-edge: var(--lift-s);
+  --chosen-depth: var(--lift-s);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-s) var(--space-2xs);
+  border: var(--border-width) solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--edge-s);
+  color: var(--ink);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+
+  &:active {
+    box-shadow: none;
+    translate: 0 var(--lift-s);
+  }
+}
+
+/* Visible but empty, so the focus ring from base.css frames a pressed tile */
+.tileInput {
+  composes: cover;
+  z-index: 1;
+  opacity: 1;
+  appearance: none;
+
+  &:not(:checked) {
+    outline: none;
+  }
+}
+
+.legend {
+  &[data-legend='hidden'] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

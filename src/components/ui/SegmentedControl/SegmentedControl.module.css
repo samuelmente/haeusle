@@ -1,0 +1,88 @@
+.legend {
+  composes: legend from '../../../styles/inputs.module.css';
+}
+
+.segments {
+  composes: focusLiftWhole from '../../../styles/inputs.module.css';
+  --focus-lift-edge: var(--lift-m);
+
+  display: flex;
+  border: var(--border-width) solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--edge-m);
+  overflow: hidden;
+  position: relative;
+  transition:
+    translate var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.fill {
+  position: absolute;
+  position-anchor: var(--segment-anchor);
+  inset-block: 0;
+  inset-inline-start: anchor(self-start);
+  inset-inline-end: anchor(self-end);
+  background: var(--ink);
+
+  @media (forced-colors: active) {
+    background: Highlight;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: inset var(--duration-medium) var(--ease-out);
+  }
+}
+
+.segment {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  min-block-size: var(--tap-target);
+  padding-inline: var(--space-m);
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  transition: color var(--duration-fast) linear;
+
+  & + &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--border-width) / -2);
+    inline-size: var(--border-width);
+    background: var(--control-line);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+
+  &:has(:checked) {
+    --gable-line: light-dark(var(--ink-inverse), transparent);
+
+    anchor-name: var(--segment-anchor);
+    color: var(--ink-inverse);
+
+    @media (forced-colors: active) {
+      --gable-line: HighlightText;
+
+      forced-color-adjust: none;
+      color: HighlightText;
+    }
+  }
+}
+
+.icon {
+  display: flex;
+}
+
+.input {
+  composes: cover from '../../../styles/inputs.module.css';
+  appearance: none;
+}

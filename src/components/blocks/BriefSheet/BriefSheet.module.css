@@ -1,0 +1,676 @@
+/* ---------- Sheet ---------- */
+
+/* The whole screen, so the figure can hop out of the frame to its seat */
+.sheet {
+  --brief-figure: 120px;
+
+  inset: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+
+  &[open] {
+    display: flex;
+  }
+
+  &[data-step='0'] {
+    pointer-events: none;
+  }
+
+  /* Room for the figure above the sheet */
+  @container app-shell (width >= 900px) {
+    padding-block-start: var(--brief-figure);
+  }
+
+  &:is([data-step='0'], :not([data-exit='none']))::backdrop {
+    background: transparent;
+  }
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: auto auto 0;
+  inline-size: 100%;
+  max-inline-size: var(--content-width);
+  block-size: calc(100% - 176px);
+
+  @container app-shell (width >= 900px) {
+    margin: auto;
+    block-size: min(650px, calc(100% - 2 * var(--space-2xl)));
+  }
+
+  .sheet[data-only-thanks='true'] & {
+    block-size: auto;
+  }
+}
+
+/* In front of the figure, so it peeks over the edge */
+.surface {
+  --brief-away: 100%;
+  --brief-away-opacity: 1;
+
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  border-block-start: var(--border-width) solid var(--line);
+  padding: var(--space-xl) var(--space-l) max(var(--space-xl), env(safe-area-inset-bottom));
+  transition:
+    translate var(--duration-slow) var(--ease-drawer),
+    opacity var(--duration-slow) linear;
+
+  .sheet:is([data-step='0'], :not([data-exit='none'])) & {
+    translate: 0 var(--brief-away);
+    opacity: var(--brief-away-opacity);
+  }
+
+  .sheet:not([data-exit='none']) & {
+    transition:
+      translate var(--duration-exit) var(--ease-in),
+      opacity var(--duration-exit) linear;
+  }
+
+  @container app-shell (width >= 900px) {
+    --brief-away: 40px;
+    --brief-away-opacity: 0;
+
+    padding: var(--space-xl);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--edge-m);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --brief-away: 0px;
+    --brief-away-opacity: 0;
+
+    &,
+    .sheet:not([data-exit='none']) & {
+      transition: opacity var(--duration-exit) linear;
+    }
+  }
+}
+
+.footer {
+  display: flex;
+  gap: var(--space-m);
+  padding-block-start: var(--space-m);
+  border-block-start: var(--border-width) solid var(--divider);
+
+  & > * {
+    flex: 1;
+  }
+
+  /* Two large buttons in a row leave too little room for "Danke ist unterwegs" */
+  & > [data-size][data-variant] {
+    padding-inline: var(--space-m);
+  }
+
+  & > :nth-child(2) {
+    flex: 2;
+  }
+
+  .sheet[data-only-thanks='true'] & {
+    margin-block-start: var(--space-xl);
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
+/* ---------- Figure and letter ---------- */
+
+.figure,
+.letter {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity var(--duration-exit) linear;
+
+  @container app-shell (width >= 900px) {
+    opacity: 0;
+
+    .sheet:not([data-step='0'], [data-step='1']) & {
+      opacity: 1;
+    }
+
+    .sheet[data-exit='close'] & {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet:not([data-step='6']) &,
+    .sheet[data-exit='close'] & {
+      opacity: 0;
+    }
+  }
+}
+
+.figure {
+  z-index: 0;
+  inset-block-start: calc(var(--brief-figure) * -113 / 120);
+  inset-inline-start: 34px;
+  inline-size: var(--brief-figure);
+  block-size: var(--brief-figure);
+  translate: -184px 0;
+
+  .sheet:not([data-step='0'], [data-step='1']) & {
+    translate: 0;
+    transition:
+      translate 560ms var(--ease-out),
+      opacity var(--duration-exit) linear;
+  }
+
+  .sheet[data-exit='close'] & {
+    translate: 0 100dvh;
+    transition: translate 260ms var(--ease-in) 40ms;
+  }
+
+  .sheet[data-exit='later'] & {
+    z-index: 2;
+    translate: calc(var(--seat-figure-x) - 34px - var(--brief-figure) / 2)
+      calc(var(--seat-figure-y) + var(--brief-figure) * 113 / 120 - var(--brief-figure) / 2);
+    scale: 0.7;
+    transition:
+      translate 440ms var(--ease-spring),
+      scale 440ms var(--ease-spring);
+  }
+
+  @container app-shell (width >= 900px) {
+    .sheet[data-exit='close'] & {
+      translate: 0 40px;
+      transition:
+        translate 260ms var(--ease-in) 40ms,
+        opacity var(--duration-exit) linear 40ms;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .sheet:not([data-step='0'], [data-step='1']) &,
+    .sheet[data-exit='close'] & {
+      translate: 0;
+      transition: opacity var(--duration-exit) linear;
+    }
+
+    .sheet[data-exit='later'] & {
+      opacity: 0;
+      transition: opacity var(--duration-exit) linear;
+    }
+  }
+}
+
+.letter {
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 44px;
+  block-size: 32px;
+  translate: -87px -37px;
+
+  .sheet[data-step='2'] & {
+    translate: 97px -37px;
+    transition:
+      translate 560ms var(--ease-out),
+      opacity var(--duration-exit) linear;
+  }
+
+  .sheet:is([data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) & {
+    translate: 150px -26px;
+    rotate: -8deg;
+    transition:
+      translate var(--duration-release) var(--ease-spring),
+      rotate var(--duration-release) var(--ease-spring);
+  }
+
+  .sheet[data-exit='close'] & {
+    translate: 150px 100dvh;
+    transition: translate 220ms var(--ease-in);
+  }
+
+  .sheet[data-exit='later'] & {
+    z-index: 3;
+    translate: calc(var(--seat-letter-x) - 22px) calc(var(--seat-letter-y) - 16px);
+    rotate: -14deg;
+    scale: 0.86;
+    transition:
+      translate 440ms var(--ease-spring) 60ms,
+      rotate 440ms var(--ease-spring) 60ms,
+      scale 440ms var(--ease-spring) 60ms;
+  }
+
+  @container app-shell (width >= 900px) {
+    .sheet[data-exit='close'] & {
+      translate: 150px 14px;
+      transition:
+        translate 220ms var(--ease-in),
+        opacity var(--duration-exit) linear;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .sheet:not([data-step='0']) &,
+    .sheet[data-exit='close'] & {
+      translate: 150px -26px;
+      rotate: -8deg;
+      transition: opacity var(--duration-exit) linear;
+    }
+
+    .sheet[data-exit='later'] & {
+      opacity: 0;
+      transition: opacity var(--duration-exit) linear;
+    }
+  }
+}
+
+/* ---------- Thank you flight ---------- */
+
+/* x and y ease apart, so the gable flies in an arc */
+.flight {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+  opacity: 0;
+  translate: calc(var(--launch-x) - 11px) 0;
+  transition: opacity 120ms linear;
+
+  .sheet:is([data-flight='pop'], [data-flight='fly']) & {
+    opacity: 1;
+  }
+
+  .sheet:is([data-flight='fly'], [data-flight='wave'], [data-flight='rest']) & {
+    translate: 82px 0;
+  }
+
+  .sheet[data-flight='fly'] & {
+    transition:
+      translate 460ms cubic-bezier(0.45, 0, 0.55, 1),
+      opacity 120ms linear;
+  }
+}
+
+.flightGable {
+  composes: gable from '../../../styles/marks.module.css';
+
+  --gable-fill: var(--accent);
+
+  display: block;
+  inline-size: 22px;
+  block-size: 22px;
+  translate: 0 calc(var(--launch-y) - 11px);
+  scale: 0.4;
+  /* Without translate: it would slide from the corner to the button */
+  transition: scale var(--duration-medium) var(--ease-spring);
+
+  .sheet:not([data-flight='none']) & {
+    scale: 1;
+  }
+
+  .sheet:is([data-flight='fly'], [data-flight='wave'], [data-flight='rest']) & {
+    translate: 0 -26px;
+  }
+
+  .sheet[data-flight='fly'] & {
+    transition:
+      translate 460ms cubic-bezier(0.2, 0.9, 0.4, 1.15),
+      scale var(--duration-medium) var(--ease-spring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight,
+  .flightGable,
+  .sheet[data-flight] .flight,
+  .sheet[data-flight] .flightGable {
+    transition: opacity 120ms linear;
+  }
+}
+
+.letterArt {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.paper {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.fold {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.flap {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-box: view-box;
+  transform-origin: 22px 4px;
+  transition: scale var(--duration-medium) var(--ease-out);
+
+  .sheet:is([data-step='4'], [data-step='5'], [data-step='6']):not([data-exit='later']) & {
+    scale: 1 -1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.seal {
+  fill: var(--accent);
+  stroke: var(--line-filled);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: opacity var(--duration-fast) linear;
+
+  .sheet:is([data-step='4'], [data-step='5'], [data-step='6']):not([data-exit='later']) & {
+    opacity: 0;
+  }
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-m);
+}
+
+.heading {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.since {
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+/* ---------- Thanks ---------- */
+
+.thanks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin: var(--space-l) 0 0;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-m);
+  background: var(--idle);
+  font-size: var(--text-m);
+  font-weight: var(--weight-bold);
+}
+
+.gable {
+  composes: gable from '../../../styles/marks.module.css';
+
+  --gable-fill: var(--accent);
+
+  flex-shrink: 0;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+/* ---------- Groups ---------- */
+
+.groups {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-block-start: var(--space-m);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding-block: var(--space-m);
+  opacity: 0;
+  translate: 0 var(--space-s);
+  transition:
+    opacity 120ms linear,
+    translate 120ms var(--ease-in);
+
+  &:not(:last-child) {
+    border-block-end: var(--border-width) solid var(--divider);
+  }
+
+  .sheet:is([data-step='5'], [data-step='6']) & {
+    --group-delay: calc(var(--group-index) * 30ms);
+
+    opacity: 1;
+    translate: 0;
+    transition:
+      opacity var(--duration-exit) linear var(--group-delay),
+      translate var(--duration-medium) var(--ease-out) var(--group-delay);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    translate: 0;
+
+    .sheet:is([data-step='5'], [data-step='6']) & {
+      transition: opacity var(--duration-exit) linear;
+    }
+  }
+}
+
+.groupHeading {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-none);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--text-m);
+
+  & > svg {
+    flex-shrink: 0;
+    font-size: var(--icon-s);
+  }
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  font-size: var(--text-m);
+  font-weight: var(--weight-bold);
+}
+
+/* ---------- Shopping ---------- */
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-block-size: var(--tap-target);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+
+  & > svg {
+    flex-shrink: 0;
+    font-size: var(--icon-s);
+  }
+}
+
+.summaryText {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.detail {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.caret {
+  display: flex;
+  font-size: var(--icon-m);
+  transition: rotate var(--duration-medium) var(--ease-out);
+
+  .shopping[open] & {
+    rotate: 90deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: var(--space-s) 0 0 calc(var(--icon-s) + var(--space-s));
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+  font-size: var(--text-s);
+}
+
+/* ---------- Seat ---------- */
+
+.seatRow {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-block-start: calc(-1 * var(--space-xl));
+  transition:
+    grid-template-rows var(--duration-medium) var(--ease-out),
+    margin-block-start var(--duration-medium) var(--ease-out);
+
+  &[data-open='true'] {
+    grid-template-rows: 1fr;
+    margin-block-start: calc(-1 * var(--space-m));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.seatInner {
+  min-block-size: 0;
+  overflow: hidden;
+  padding-block-end: var(--space-m);
+}
+
+.seat {
+  /* The tab bar covers the bottom of the page */
+  scroll-margin-block-end: calc(2 * var(--tap-target) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  inline-size: 100%;
+  block-size: 76px;
+  padding: 0;
+  border: 0;
+  border-block-end: var(--border-width) solid var(--divider);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: translate var(--duration-fast) var(--ease-out);
+
+  &:active:not(:disabled) {
+    translate: 0 var(--lift-xs);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.seatFigure {
+  flex-shrink: 0;
+  inline-size: 84px;
+  block-size: 84px;
+  margin-block-end: calc(-1 * var(--space-s));
+  opacity: 0;
+
+  &[data-seated='true'] {
+    opacity: 1;
+  }
+}
+
+.seatLetter {
+  flex-shrink: 0;
+  inline-size: 38px;
+  block-size: 28px;
+  margin-inline-start: calc(-1 * var(--space-m));
+  margin-block-end: var(--space-xs);
+  rotate: -14deg;
+  opacity: 0;
+
+  &[data-seated='true'] {
+    opacity: 1;
+  }
+}
+
+.seatText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding-inline-start: var(--space-l);
+  padding-block-end: var(--space-s);
+}
+
+.seatTitle {
+  font-weight: var(--weight-bold);
+}

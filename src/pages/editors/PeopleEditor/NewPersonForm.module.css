@@ -1,0 +1,20 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.heading {
+  font-size: var(--text-l);
+}
+
+.names {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-m);
+}
+
+.signIn {
+  padding-block-start: var(--space-m);
+  border-block-start: var(--border-width) solid var(--divider);
+}

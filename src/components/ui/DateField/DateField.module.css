@@ -1,0 +1,36 @@
+.field {
+  composes: raisedField focusLift chosen from '../../../styles/inputs.module.css';
+  --focus-lift-edge: var(--lift-m);
+  --chosen-depth: var(--lift-m);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+
+  &[data-empty='true'] {
+    color: var(--muted);
+  }
+
+  /* Like the lift in focusLift, Safari gives a date field no :focus-visible */
+  &[data-active='true']:has(:focus-visible, input[type='date']:focus) {
+    outline: var(--border-width) solid var(--focus-ring);
+    outline-offset: var(--border-width);
+  }
+}
+
+.label {
+  min-inline-size: 5.75rem;
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}
+
+.text {
+  font-weight: var(--weight-bold);
+}
+
+.input {
+  composes: cover from '../../../styles/inputs.module.css';
+}

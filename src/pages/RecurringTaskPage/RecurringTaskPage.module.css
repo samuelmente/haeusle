@@ -1,0 +1,13 @@
+.form {
+  composes: pageForm from '../../styles/inputs.module.css';
+}
+
+.plan {
+  composes: field from '../../styles/inputs.module.css';
+
+  align-items: flex-start;
+}
+
+.planLabel {
+  composes: fieldLabel from '../../styles/inputs.module.css';
+}

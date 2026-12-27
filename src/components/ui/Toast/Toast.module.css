@@ -1,0 +1,42 @@
+.toast {
+  composes: raisedBox from '../../../styles/inputs.module.css';
+  composes: appearing from '../../../styles/appearing.module.css';
+  --appearing-shift: var(--space-l);
+
+  /* Popovers default to inset 0 and margin auto, which fills and centers */
+  inset: calc(var(--space-l) + env(safe-area-inset-top)) var(--space-l) auto;
+  margin-inline: auto;
+  max-inline-size: var(--content-width);
+  padding: var(--space-m) var(--space-l);
+  view-transition-name: toast;
+}
+
+/* Over the tab bar and the new page, whose snapshots would cover the top layer */
+::view-transition-group(toast) {
+  z-index: 2;
+}
+
+/* Not on the popover itself, display would show it while closed */
+.content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+
+  &:has(.action) {
+    align-items: flex-start;
+  }
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.action {
+  margin-block-start: var(--space-s);
+}
+
+.title {
+  font-weight: var(--weight-bold);
+}

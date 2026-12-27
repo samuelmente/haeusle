@@ -1,0 +1,135 @@
+.layout {
+  display: contents;
+
+  @container page (width >= 46rem) {
+    display: grid;
+    grid-template-areas:
+      'head figures'
+      'content figures';
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-xl) var(--space-3xl);
+  }
+}
+
+.content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+
+  .figures + & {
+    margin-block-start: var(--space-s);
+
+    @container page (width >= 46rem) {
+      margin-block-start: 0;
+    }
+  }
+}
+
+/* ---------- Head ---------- */
+
+.head {
+  grid-area: head;
+  position: relative;
+}
+
+.sticker {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline-end: var(--space-s);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-weight: var(--weight-bold);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--text-s);
+}
+
+.name {
+  color: var(--ink);
+}
+
+/* ---------- Figures ---------- */
+
+.figures {
+  grid-area: figures;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.finish {
+  display: grid;
+  transition: opacity var(--duration-medium) linear;
+
+  &[data-enter='fade'] {
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &[data-leaving='true'] {
+    opacity: 0;
+    transition-duration: var(--duration-exit);
+  }
+}
+
+/* ---------- Entries ---------- */
+
+.count {
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}
+
+.rows:has(li) {
+  border-block-end: var(--border-width) solid var(--divider);
+}
+
+/* ---------- Assign ---------- */
+
+/* Same column as the plus of Todo hinzufügen, minus the button's transparent border */
+.lead {
+  display: grid;
+  place-items: center start;
+  inline-size: calc(var(--checkbox-size) + var(--checkbox-bleed));
+  margin-inline-start: calc(-1 * var(--border-width));
+}
+
+.label {
+  font-weight: var(--weight-semibold);
+}
+
+/* ---------- Details ---------- */
+
+.divider {
+  border: none;
+  border-block-start: var(--border-width) solid var(--divider);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.dates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}

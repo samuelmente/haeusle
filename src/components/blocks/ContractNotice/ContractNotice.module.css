@@ -1,0 +1,35 @@
+.notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-m);
+  row-gap: var(--space-xs);
+
+  /* The icon tile */
+  & > :first-child {
+    grid-row: span 2;
+    align-self: center;
+  }
+}
+
+.title {
+  composes: title from '../../../styles/rows.module.css';
+
+  grid-column: 2;
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  letter-spacing: inherit;
+}
+
+.text {
+  composes: detail from '../../../styles/rows.module.css';
+
+  grid-column: 2;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s);
+  margin-block-start: var(--space-s);
+}

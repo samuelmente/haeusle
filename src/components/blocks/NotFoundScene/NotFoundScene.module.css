@@ -1,0 +1,83 @@
+/* The figure is 190px tall and grips at 112 of 120 units */
+
+.scene {
+  --scene-companion: 190px;
+
+  position: relative;
+  padding-block-start: calc(var(--scene-companion) * 112 / 120);
+}
+
+.companion {
+  composes: bareButton from '../../../styles/inputs.module.css';
+
+  position: absolute;
+  z-index: 0;
+  inset-block-start: 0;
+  inset-inline-end: var(--space-l);
+  inline-size: var(--scene-companion);
+  block-size: var(--scene-companion);
+
+  &[data-step='peek'] {
+    animation: holdPeek 3.4s linear;
+  }
+
+  /* Must match the 2.8 s climb in Companion.module.css */
+  &[data-step='climb'] {
+    animation: holdClimb 3.3s linear;
+  }
+
+  &[data-step='shrug'] {
+    z-index: 2;
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-xl) var(--space-l) var(--space-l);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--edge-m);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-s);
+  line-height: var(--leading-tight);
+}
+
+.text {
+  color: var(--muted);
+}
+
+.path {
+  composes: literal from '../../../styles/marks.module.css';
+
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin-block-start: var(--space-xs);
+}
+
+/* Two names: setting the same animation name again does not restart it */
+@keyframes holdPeek {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes holdClimb {
+  to {
+    opacity: 1;
+  }
+}

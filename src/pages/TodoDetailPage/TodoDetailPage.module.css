@@ -1,0 +1,7 @@
+.claimTape {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-m));
+  inset-inline-start: var(--space-l);
+  display: flex;
+  pointer-events: none;
+}

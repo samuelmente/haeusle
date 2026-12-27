@@ -1,0 +1,30 @@
+.text {
+  color: var(--muted);
+}
+
+.appearing {
+  composes: appearing from '../../styles/appearing.module.css';
+  --appearing-shift: var(--space-s);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-l);
+}
+
+/* Otherwise the input keeps its intrinsic width and pushes the other field down */
+.cell {
+  flex: 1 1 var(--short-field-width);
+  min-inline-size: 0;
+}

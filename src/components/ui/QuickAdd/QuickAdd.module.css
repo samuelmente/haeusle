@@ -1,0 +1,139 @@
+.quickAdd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.label {
+  composes: fieldLabel from '../../../styles/inputs.module.css';
+}
+
+.form {
+  --quick-add-line: var(--control-line);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+
+  &[data-variant='note'] {
+    padding-block: var(--space-xs) var(--space-s);
+    padding-inline: var(--space-2xs) var(--space-m);
+    margin-block-end: var(--space-s);
+    border-block-end: var(--border-width) dashed var(--divider);
+  }
+
+  &[data-variant='field'] {
+    padding-inline-end: var(--space-s);
+    border: var(--border-width) solid var(--quick-add-line);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: 0 var(--lift-s) 0 var(--quick-add-line);
+    transition:
+      translate var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+
+    &:has(input:focus-visible) {
+      translate: 0 calc(-1 * var(--lift-m));
+      box-shadow: 0 calc(var(--lift-s) + var(--lift-m)) 0 var(--focus-edge);
+    }
+  }
+
+  /* Forced colors drop the edge, the contour in Highlight shows focus instead */
+  &[data-variant='field']:has(input:focus-visible) {
+    @media (forced-colors: active) {
+      border-color: Highlight;
+    }
+  }
+
+  &[data-variant='inline'] {
+    min-block-size: var(--tap-target);
+  }
+
+  &[data-invalid='true'] {
+    --quick-add-line: var(--danger-text);
+  }
+}
+
+.submit {
+  display: flex;
+
+  .form[data-variant='inline'] & {
+    transition:
+      opacity var(--duration-fast) linear,
+      display var(--duration-fast) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* Kept while focused, or a button pressed by keyboard vanishes with its focus */
+  .form[data-variant='inline']:has(.input:placeholder-shown):not(:focus-within) & {
+    display: none;
+    opacity: 0;
+  }
+}
+
+.plus {
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap-target);
+  color: var(--accent-text);
+
+  /* Plus on the edge, the text in the same column as after a flush checkbox */
+  .form[data-variant='inline'] & {
+    inline-size: calc(var(--checkbox-size) + var(--checkbox-bleed));
+    justify-items: start;
+    color: var(--ink);
+  }
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  &::placeholder {
+    color: var(--muted);
+  }
+
+  .form[data-variant='note'] & {
+    block-size: var(--tap-target);
+    margin-inline-start: var(--space-s);
+    font-size: var(--text-l);
+    font-weight: var(--weight-semibold);
+  }
+
+  .form[data-variant='inline'] & {
+    block-size: var(--tap-target);
+    border-block: var(--border-width) solid transparent;
+    font-weight: var(--weight-semibold);
+
+    /* A ring would cover the divider of the row above */
+    &:focus-visible {
+      border-block-end-color: var(--ink);
+      outline: none;
+    }
+
+    &::placeholder {
+      color: var(--ink);
+      text-decoration: underline;
+      /* The placeholder box clips an underline as far down as in links */
+      text-underline-offset: var(--space-2xs);
+    }
+
+    &:focus-visible::placeholder {
+      text-decoration: none;
+    }
+  }
+
+  .form[data-variant='field'] & {
+    min-block-size: calc(var(--tap-target) + 2 * var(--space-s));
+    padding-inline: var(--space-m);
+    color: var(--ink);
+    font-weight: var(--weight-semibold);
+    outline: none;
+  }
+}

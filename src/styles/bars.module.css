@@ -1,0 +1,9 @@
+/* Radius stays with each bar: a composed class wins over the own one */
+.track {
+  display: flex;
+  gap: var(--border-width);
+  block-size: calc(var(--space-l) + var(--border-width));
+  overflow: clip;
+  border: var(--border-width) solid var(--line-filled);
+  background: light-dark(var(--line), var(--bg));
+}

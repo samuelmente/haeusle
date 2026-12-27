@@ -1,0 +1,73 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding-block: var(--space-s);
+  padding-inline: var(--space-2xs) var(--space-m);
+
+  &:has([data-reach='row']) {
+    position: relative;
+
+    /* A checkbox before the title would sit under its stretched link */
+    & input {
+      z-index: 1;
+    }
+  }
+}
+
+/* Same file as .row, so it outranks it at equal specificity */
+.flushRow {
+  composes: row;
+
+  padding-inline: 0;
+}
+
+.dividedRow {
+  composes: flushRow;
+  min-block-size: var(--tap-target);
+
+  & + & {
+    border-block-start: var(--border-width) solid var(--divider);
+  }
+}
+
+.text {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+
+  &:has(> [data-reach='row']) {
+    position: static;
+  }
+}
+
+.title {
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.detail {
+  color: var(--muted);
+  font-size: var(--text-s);
+  line-height: var(--leading-tight);
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: var(--text-l);
+  font-weight: var(--weight-bold);
+}
+
+.empty {
+  color: var(--muted);
+}

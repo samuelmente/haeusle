@@ -1,0 +1,46 @@
+.icon {
+  composes: tone from '../../../styles/tones.module.css';
+  flex-shrink: 0;
+  font-size: var(--icon-m);
+
+  &[data-size='s'] {
+    font-size: var(--icon-s);
+  }
+
+  &[data-size='m'] {
+    font-size: var(--icon-m);
+  }
+
+  &[data-size='l'] {
+    font-size: var(--icon-l);
+  }
+
+  &[data-size='xl'] {
+    font-size: var(--icon-xl);
+  }
+
+  /* Palette tones, the status tones below win by coming later */
+  &[data-tone] {
+    --icon-fill: var(--tone-soft);
+  }
+
+  &[data-tone='idle'] {
+    --icon-fill: var(--idle-soft);
+  }
+
+  &[data-tone='planned'] {
+    --icon-fill: var(--planned-soft);
+  }
+
+  &[data-tone='active'] {
+    --icon-fill: var(--active-soft);
+  }
+
+  &[data-tone='done'] {
+    --icon-fill: var(--done-soft);
+  }
+}
+
+.fill {
+  fill: var(--icon-fill);
+}

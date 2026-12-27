@@ -1,0 +1,26 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  padding-block-start: var(--space-xl);
+  text-align: center;
+
+  & > :last-child {
+    margin-block-start: var(--space-s);
+  }
+}
+
+.companion {
+  inline-size: 240px;
+  block-size: 240px;
+}
+
+.emptyTitle {
+  font-size: var(--text-xl);
+}
+
+.emptyText {
+  max-inline-size: 300px;
+  color: var(--muted);
+}

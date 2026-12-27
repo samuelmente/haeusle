@@ -1,0 +1,47 @@
+/* ---------- Content ---------- */
+
+.disclosure {
+  &::details-content {
+    --content-shift: calc(-1 * var(--space-s));
+
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    transition:
+      block-size var(--duration-medium) var(--ease-out),
+      opacity var(--duration-medium) linear,
+      translate var(--duration-medium) var(--ease-out),
+      content-visibility var(--duration-medium) allow-discrete;
+
+    @media (prefers-reduced-motion: reduce) {
+      --content-shift: 0px;
+
+      transition:
+        opacity var(--duration-medium) linear,
+        content-visibility var(--duration-medium) allow-discrete;
+    }
+  }
+
+  &:not([open])::details-content {
+    block-size: 0;
+    opacity: 0;
+    translate: 0 var(--content-shift);
+    transition:
+      block-size var(--duration-exit) var(--ease-in),
+      opacity var(--duration-exit) linear,
+      translate var(--duration-exit) var(--ease-in),
+      content-visibility var(--duration-exit) allow-discrete;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition:
+        opacity var(--duration-exit) linear,
+        content-visibility var(--duration-exit) allow-discrete;
+    }
+  }
+}
+
+/* ---------- Summary ---------- */
+
+.summary {
+  list-style: none;
+  cursor: pointer;
+}

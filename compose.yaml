@@ -1,0 +1,46 @@
+services:
+  pocketbase:
+    init: true
+    image: ghcr.io/samuelmente/haeusle-app:0.1.0
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    ports:
+      # :- also falls back when the .env sets an empty value
+      - '${PB_BIND:-127.0.0.1}:8090:8090'
+    environment:
+      TZ: Europe/Berlin
+      JOBS_EMAIL: ${JOBS_EMAIL:?Set JOBS_EMAIL in .env}
+      JOBS_PASSWORD: ${JOBS_PASSWORD:?Set JOBS_PASSWORD in .env}
+    env_file: .env
+    volumes:
+      - ./pb_data:/pb/pb_data
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8090/api/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  jobs:
+    image: ghcr.io/samuelmente/haeusle-app-jobs:0.1.0
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    environment:
+      TZ: Europe/Berlin
+      JOBS_EMAIL: ${JOBS_EMAIL:?Set JOBS_EMAIL in .env}
+      JOBS_PASSWORD: ${JOBS_PASSWORD:?Set JOBS_PASSWORD in .env}
+      PB_URL: http://pocketbase:8090
+      BACKUP_DIR: /backups
+    env_file: .env
+    volumes:
+      - ./pb_data/backups:/backups:ro
+    # The group of PocketBase, a dataset with ACLs leaves the backups unreadable for others
+    group_add: ['101']

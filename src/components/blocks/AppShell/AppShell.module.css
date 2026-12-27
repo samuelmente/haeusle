@@ -1,0 +1,161 @@
+.shell {
+  container: app-shell / inline-size;
+}
+
+.frame {
+  display: grid;
+  grid-template-areas:
+    'header'
+    'main'
+    'nav';
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100dvh;
+  background: var(--bg);
+
+  @container app-shell (width >= 900px) {
+    grid-template-areas:
+      'nav header'
+      'nav main';
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-xl);
+    padding: var(--space-l);
+  }
+}
+
+.header {
+  grid-area: header;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-xl) var(--space-l) 0;
+
+  @container app-shell (width >= 900px) {
+    padding: 0;
+  }
+}
+
+.leading {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.title {
+  grid-column: 2;
+  margin: 0;
+  color: var(--muted);
+  font-weight: var(--weight-bold);
+}
+
+.actions {
+  grid-column: 3;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-s);
+
+  /* The sidebar carries them */
+  @container app-shell (width >= 900px) {
+    display: none;
+  }
+}
+
+/* Inside the page header, whose gap still spaces the buttons */
+.pageActions {
+  display: contents;
+
+  @container app-shell (width >= 900px) {
+    display: none;
+  }
+}
+
+.main {
+  grid-area: main;
+  min-inline-size: 0;
+  /* Contains the page's z-index values, so nothing can rise above the tab bar */
+  isolation: isolate;
+  /* Rows that scroll sideways reach through it to the edge of the screen */
+  --page-gutter: var(--space-l);
+
+  padding: var(--space-xl) var(--page-gutter);
+
+  @container app-shell (width >= 900px) {
+    --page-gutter: 0px;
+
+    padding: var(--space-l) var(--page-gutter) var(--space-xl);
+  }
+}
+
+.notice {
+  margin-block-end: var(--space-l);
+}
+
+/* ---------- Navigation ---------- */
+
+.tabBar {
+  grid-area: nav;
+  position: sticky;
+  inset-block-end: 0;
+  view-transition-name: tab-bar;
+
+  @container app-shell (width >= 900px) {
+    display: none;
+  }
+}
+
+.sidebar {
+  display: none;
+
+  @container app-shell (width >= 900px) {
+    grid-area: nav;
+    position: sticky;
+    inset-block: var(--space-l) auto;
+    align-self: start;
+    display: block;
+  }
+}
+
+/* ---------- Page changes ---------- */
+
+/* Groups stack in document order. Without this the new page covers the tab bar */
+::view-transition-group(tab-bar) {
+  z-index: 1;
+}
+
+/* ---------- Above the top ---------- */
+
+/* His paws grip at 112 of 120 units */
+.hanger {
+  --hanger-size: 104px;
+
+  position: fixed;
+  z-index: -1;
+  inset-block-start: calc(env(safe-area-inset-top) - var(--hanger-size) * 8 / 120);
+  inset-inline-start: 50%;
+  inline-size: var(--hanger-size);
+  block-size: var(--hanger-size);
+  translate: -50% 0;
+  scale: 1 -1;
+  pointer-events: none;
+}
+
+/* Flipped: the box's bottom edge is the top edge on screen */
+.swing {
+  block-size: 100%;
+  transform-origin: 50% 100%;
+  animation: swing 1.4s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes swing {
+  from {
+    rotate: -6deg;
+  }
+
+  to {
+    rotate: 6deg;
+  }
+}

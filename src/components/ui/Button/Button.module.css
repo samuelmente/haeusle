@@ -1,0 +1,219 @@
+.button {
+  composes: chosen from '../../../styles/inputs.module.css';
+  --button-lift: var(--lift-m);
+  --chosen-depth: var(--button-lift);
+  --button-edge: var(--shadow);
+  --button-rise: var(--lift-xs);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  min-height: var(--tap-target);
+  border: var(--border-width) solid var(--control-line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-none);
+  text-decoration-line: none;
+  box-shadow: 0 var(--button-lift) 0 var(--button-edge);
+  cursor: pointer;
+  transition:
+    translate var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    text-underline-offset var(--duration-fast) var(--ease-out);
+
+  /* ---------- Sizes ---------- */
+
+  &[data-size='large'] {
+    --button-lift: var(--lift-m);
+    padding: var(--space-l) var(--space-xl);
+    border-radius: var(--radius-l);
+    font-size: var(--text-m);
+  }
+
+  &:is([data-size='small'], [data-size='wide']) {
+    --button-lift: var(--lift-s);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-m);
+    font-size: var(--text-s);
+  }
+
+  &[data-size='icon'] {
+    --button-lift: var(--lift-s);
+    inline-size: var(--tap-target);
+    block-size: var(--tap-target);
+    padding: 0;
+    border-radius: var(--radius-m);
+  }
+
+  &[data-size='main'] {
+    --button-lift: var(--lift-m);
+    inline-size: var(--main-button-size);
+    block-size: var(--main-button-size);
+    padding: 0;
+    border-radius: var(--radius-xl);
+  }
+
+  &[data-size='tile'] {
+    --button-lift: var(--lift-m);
+    flex-direction: column;
+    inline-size: 100%;
+    block-size: calc(2 * var(--tap-target) + var(--space-l));
+    padding: var(--space-m);
+    border-radius: var(--radius-l);
+    font-size: var(--text-s);
+    text-align: center;
+  }
+
+  &[data-size='wide'] {
+    justify-content: flex-start;
+    inline-size: 100%;
+  }
+
+  /* ---------- Variants ---------- */
+
+  &[data-variant='primary'] {
+    --button-edge: var(--accent-edge);
+    border-color: var(--accent-edge);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: var(--weight-heavy);
+  }
+
+  &[data-variant='ghost'],
+  &[data-variant='danger'] {
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+    text-decoration-line: underline;
+
+    &:active:not(:disabled, [aria-disabled='true']) {
+      translate: 0 var(--button-rise);
+      scale: none;
+      box-shadow: none;
+    }
+
+    &[data-release='true'] {
+      animation: none;
+    }
+
+    &:is(:disabled, [aria-disabled='true']) {
+      border-color: transparent;
+      background: none;
+    }
+  }
+
+  &[data-variant='danger'] {
+    color: var(--danger-text);
+  }
+
+  /* ---------- Hover ---------- */
+
+  /* On touch screens :hover sticks after a tap */
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true'], [aria-pressed='true']) {
+      translate: 0 calc(-1 * var(--button-rise));
+      box-shadow: 0 calc(var(--button-lift) + var(--button-rise)) 0 var(--button-edge);
+    }
+
+    &:is([data-variant='ghost'], [data-variant='danger']):hover:not(
+        :disabled,
+        [aria-disabled='true']
+      ) {
+      translate: none;
+      box-shadow: none;
+      text-underline-offset: var(--space-2xs);
+    }
+  }
+
+  /* ---------- Focus ---------- */
+
+  &:focus-visible:not(
+      :disabled,
+      [aria-pressed='true'],
+      [data-variant='ghost'],
+      [data-variant='danger']
+    ) {
+    outline: none;
+    translate: 0 calc(-1 * var(--lift-m));
+    box-shadow: 0 calc(var(--button-lift) + var(--lift-m)) 0 var(--focus-edge);
+
+    @media (forced-colors: active) {
+      border-color: Highlight;
+    }
+  }
+
+  /* ---------- Pressed ---------- */
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    translate: 0 var(--button-lift);
+    scale: 0.97;
+    box-shadow: 0 0 0 var(--button-edge);
+  }
+
+  /* ---------- Released ---------- */
+
+  &[data-release='true'] {
+    animation: release var(--duration-release) ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  /* ---------- Pressed down ---------- */
+
+  /* Comes after Released, otherwise the button springs back up */
+  &[aria-pressed='true'] {
+    animation: none;
+  }
+
+  /* ---------- Disabled ---------- */
+
+  &:is(:disabled, [aria-disabled='true']) {
+    --button-edge: var(--divider);
+    border-color: var(--divider);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+
+  /* After Disabled: it shows what was done and takes no second tap */
+  &[data-variant='done'] {
+    --button-edge: var(--shadow);
+    border-color: var(--line-filled);
+    background: var(--done);
+    color: var(--on-fill);
+    cursor: default;
+    transition:
+      background-color var(--duration-medium) linear,
+      border-color var(--duration-medium) linear,
+      color var(--duration-medium) linear;
+  }
+}
+
+/* No 100% step: the animation ends wherever the button rests, raised by hover or not */
+@keyframes release {
+  0%,
+  12% {
+    translate: 0 var(--button-lift);
+    scale: 0.97;
+    box-shadow: 0 0 0 var(--button-edge);
+  }
+
+  50% {
+    translate: 0 calc(-1 * var(--space-2xs));
+    scale: 1.01;
+    box-shadow: 0 calc(var(--button-lift) + var(--space-2xs)) 0 var(--button-edge);
+  }
+
+  76% {
+    translate: 0 calc(var(--space-2xs) / 4);
+    scale: 1;
+    box-shadow: 0 calc(var(--button-lift) - var(--space-2xs) / 4) 0 var(--button-edge);
+  }
+}

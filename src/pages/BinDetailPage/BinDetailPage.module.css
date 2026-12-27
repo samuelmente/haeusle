@@ -1,0 +1,7 @@
+.pickup {
+  composes: flushRow from '../../styles/rows.module.css';
+
+  & > :first-child {
+    flex: 1;
+  }
+}

@@ -1,0 +1,4 @@
+.pace {
+  composes: appearing from '../../styles/appearing.module.css';
+  --appearing-shift: var(--space-s);
+}

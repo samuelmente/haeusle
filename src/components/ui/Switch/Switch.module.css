@@ -1,0 +1,68 @@
+.control {
+  --switch-knob: 22px;
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  block-size: var(--tap-target);
+  flex-shrink: 0;
+}
+
+.input {
+  composes: cover from '../../../styles/inputs.module.css';
+  appearance: none;
+}
+
+.track {
+  --switch-fill: var(--divider);
+  --switch-line: var(--control-line-strong);
+  --switch-shift: 0px;
+
+  display: flex;
+  align-items: center;
+  inline-size: calc(2 * var(--switch-knob) + 2 * var(--space-2xs) + 2 * var(--border-width));
+  padding: var(--space-2xs);
+  border: var(--border-width) solid var(--switch-line);
+  border-radius: var(--radius-full);
+  background: var(--switch-fill);
+  pointer-events: none;
+  transition:
+    background var(--duration-medium) linear,
+    border-color var(--duration-medium) linear;
+
+  .input:checked + & {
+    --switch-fill: var(--done);
+    --switch-line: var(--line-filled);
+    --switch-shift: var(--switch-knob);
+  }
+
+  .input:focus-visible + & {
+    outline: var(--border-width) solid var(--ink);
+    outline-offset: var(--border-width);
+  }
+}
+
+.knob {
+  --switch-glide: translate var(--duration-slow) var(--ease-spring);
+
+  inline-size: var(--switch-knob);
+  block-size: var(--switch-knob);
+  border: var(--border-width) solid var(--control-line-strong);
+  border-radius: var(--radius-full);
+  background: var(--field);
+  translate: var(--switch-shift) 0;
+  transition:
+    scale var(--duration-slow) var(--ease-spring),
+    var(--switch-glide);
+
+  @media (prefers-reduced-motion: reduce) {
+    --switch-glide: translate 0s;
+  }
+
+  .input:active + .track & {
+    scale: 0.85;
+    transition:
+      scale var(--duration-fast) var(--ease-out),
+      var(--switch-glide);
+  }
+}

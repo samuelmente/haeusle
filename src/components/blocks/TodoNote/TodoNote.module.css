@@ -1,0 +1,53 @@
+.note {
+  /* Just right of TodoRow's checkbox column */
+  --note-margin-start: calc(var(--space-2xs) + var(--tap-target));
+  /* TodoRow paints this behind itself too */
+  --note-paper:
+    linear-gradient(
+      to right,
+      transparent var(--note-margin-start),
+      var(--paper-margin) var(--note-margin-start),
+      var(--paper-margin) calc(var(--note-margin-start) + var(--border-width)),
+      transparent calc(var(--note-margin-start) + var(--border-width))
+    ),
+    var(--surface);
+
+  position: relative;
+  padding-block-start: var(--space-m);
+}
+
+.tape {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  inline-size: calc(5 * var(--space-l));
+  block-size: var(--space-xl);
+  translate: -50% 0;
+  rotate: -2deg;
+  background: var(--paper-tape);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    96% 25%,
+    100% 50%,
+    96% 75%,
+    100% 100%,
+    0 100%,
+    4% 75%,
+    0 50%,
+    4% 25%
+  );
+}
+
+.paper {
+  padding-block: var(--space-m) var(--space-s);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--note-paper);
+  box-shadow: var(--edge-m);
+
+  .note[data-variant='plain'] & {
+    padding-block: var(--space-s);
+  }
+}

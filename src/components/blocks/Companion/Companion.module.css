@@ -1,0 +1,2716 @@
+/* Loops run on inner joints and never clash with the pose transforms */
+
+.companion {
+  --companion-glide: var(--duration-slow);
+  --companion-fade: var(--duration-medium);
+  --fur: var(--teddy-fur);
+  --fur-dark: var(--teddy-fur-dark);
+  --fur-mid: var(--teddy-fur-mid);
+  --cream: var(--teddy-cream);
+  --pad: var(--teddy-pad);
+  --ear: var(--teddy-ear);
+  --ear-far: var(--teddy-ear-far);
+  --highlight: var(--teddy-highlight);
+  --highlight-far: var(--teddy-highlight-far);
+  --knuckle: var(--teddy-knuckle);
+  --sole: var(--teddy-cream);
+  --sole-fur: var(--teddy-fur);
+  --sole-fur-far: var(--teddy-fur-mid);
+
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--ink);
+
+  &[data-companion='cat'] {
+    --fur: var(--cat-fur);
+    --fur-dark: var(--cat-fur-dark);
+    --fur-mid: var(--cat-fur-mid);
+    --cream: var(--cat-cream);
+    --pad: var(--cat-pad);
+    --ear: var(--cat-ear);
+    --ear-far: var(--cat-ear-far);
+    --highlight: var(--cat-highlight);
+    --highlight-far: var(--cat-highlight-far);
+    --knuckle: var(--cat-knuckle);
+    --sole: var(--cat-pad);
+    --sole-fur: var(--cat-cream);
+    --sole-fur-far: var(--cat-cream-far);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --companion-glide: 0ms;
+
+    & * {
+      animation: none !important;
+    }
+  }
+}
+
+.svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* ---------- Paint ---------- */
+
+.fur {
+  fill: var(--fur);
+}
+
+.furDark {
+  fill: var(--fur-dark);
+}
+
+.furMid {
+  fill: var(--fur-mid);
+}
+
+.cream {
+  fill: var(--cream);
+}
+
+.earInner {
+  fill: var(--ear);
+}
+
+.earInnerFar {
+  fill: var(--ear-far);
+}
+
+.eye {
+  fill: var(--teddy-eye);
+}
+
+.glint {
+  fill: var(--teddy-glint);
+}
+
+.noseGlint {
+  fill: var(--teddy-glint);
+  opacity: 0.7;
+}
+
+.blush {
+  fill: var(--teddy-blush);
+}
+
+.pad {
+  fill: var(--pad);
+}
+
+.formShadow,
+.castShadow,
+.snoutShade,
+.bellyShade,
+.earFold {
+  fill: var(--teddy-form-shadow);
+}
+
+.formShadow {
+  opacity: 0.77;
+}
+
+.snoutShade {
+  opacity: 0.6;
+}
+
+.bellyShade {
+  opacity: 0.55;
+}
+
+.stitch {
+  fill: none;
+  stroke: var(--teddy-stitch);
+  stroke-width: 0.9;
+  stroke-dasharray: 1.8 1.7;
+}
+
+.cheekLine {
+  fill: none;
+  stroke: var(--fur-dark);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.eyeRim {
+  fill: var(--teddy-eye-rim);
+}
+
+.glintSmall {
+  fill: var(--teddy-glint);
+  opacity: 0.8;
+}
+
+.limbNear,
+.limbFar {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.limbNear {
+  stroke: var(--fur);
+}
+
+.limbFar {
+  stroke: var(--fur-dark);
+}
+
+.highlight {
+  fill: none;
+  stroke: var(--highlight);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.bellyLine {
+  fill: none;
+  stroke: var(--teddy-belly-line);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.bowLeft {
+  fill: var(--teddy-bow);
+}
+
+.bowRight {
+  fill: var(--teddy-bow-dark);
+}
+
+.bowKnot {
+  fill: var(--teddy-bow-knot);
+}
+
+.bowFoldLeft,
+.bowFoldRight,
+.bowShine {
+  fill: none;
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+
+.bowFoldLeft {
+  stroke: var(--teddy-bow-fold);
+}
+
+.bowFoldRight {
+  stroke: var(--teddy-bow-fold-dark);
+}
+
+.bowShine {
+  stroke: var(--teddy-bow-shine);
+  stroke-width: 0.9;
+}
+
+.gripNear,
+.gripFar {
+  stroke: var(--knuckle);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.gripNear {
+  fill: var(--fur);
+}
+
+.gripFar {
+  fill: var(--fur-dark);
+}
+
+.knuckles {
+  fill: none;
+  stroke: var(--knuckle);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.gripShine,
+.gripShineNear {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.gripShine {
+  stroke: var(--highlight);
+}
+
+.gripShineNear {
+  stroke: var(--highlight-far);
+}
+
+.beam {
+  fill: var(--teddy-beam);
+  opacity: 0.22;
+}
+
+.lampBody {
+  fill: var(--teddy-lamp);
+}
+
+.lampHead {
+  fill: var(--teddy-lamp-head);
+}
+
+.lampRing {
+  fill: var(--teddy-lamp-ring);
+}
+
+.sole {
+  fill: var(--sole);
+}
+
+.soleFur {
+  fill: var(--sole-fur);
+}
+
+.soleFurFar {
+  fill: var(--sole-fur-far);
+}
+
+/* ---------- Cat ---------- */
+
+.catHead,
+.catHeadDark,
+.catEar,
+.catEarFar {
+  stroke-linejoin: round;
+}
+
+.catHead {
+  fill: var(--fur);
+  stroke: var(--fur);
+  stroke-width: 1.2;
+}
+
+.catHeadDark {
+  fill: var(--fur-dark);
+  stroke: var(--fur-dark);
+  stroke-width: 1.2;
+}
+
+.catEar {
+  fill: var(--fur);
+  stroke: var(--fur);
+  stroke-width: 2;
+}
+
+.catEarFar {
+  fill: var(--fur-mid);
+  stroke: var(--fur-mid);
+  stroke-width: 2;
+}
+
+.earTufts {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.stripes {
+  fill: none;
+  stroke: var(--cat-stripe);
+  stroke-linecap: round;
+}
+
+.whiskersL,
+.whiskersR {
+  fill: none;
+  stroke: var(--cat-whisker);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+
+.catNose {
+  fill: var(--cat-nose);
+}
+
+.iris {
+  fill: var(--cat-iris);
+}
+
+.irisShade {
+  fill: var(--cat-iris-shade);
+}
+
+.irisLight {
+  fill: var(--cat-iris-light);
+}
+
+.pupil {
+  fill: var(--cat-pupil);
+}
+
+.eyeLine {
+  fill: none;
+  stroke: var(--cat-pupil);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.collar,
+.collarShine,
+.bellSlit,
+.bellShine {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.collar {
+  stroke: var(--cat-collar);
+  stroke-width: 3.6;
+}
+
+.collarShine {
+  stroke: var(--cat-collar-shine);
+  stroke-width: 1.4;
+}
+
+.bell {
+  fill: var(--cat-bell);
+}
+
+.bellSlit {
+  stroke: var(--cat-bell-dark);
+  stroke-width: 0.9;
+}
+
+.bellHole {
+  fill: var(--cat-bell-dark);
+}
+
+.bellShine {
+  stroke: var(--cat-bell-shine);
+  stroke-width: 0.9;
+}
+
+.tailFur,
+.tailStripes {
+  fill: none;
+}
+
+.tailFur {
+  stroke: var(--fur-dark);
+  stroke-linecap: round;
+}
+
+.tailStripes {
+  stroke: var(--cat-stripe);
+  stroke-dasharray: 2.6 4.4;
+}
+
+.tailEnd {
+  fill: var(--cat-stripe);
+}
+
+/* ---------- Joints ---------- */
+
+.lean,
+.legs,
+.legL,
+.legR,
+.body,
+.armL,
+.swingL,
+.foreL,
+.waveL,
+.armR,
+.swingR,
+.foreR,
+.waveR,
+.gripL,
+.levelL,
+.gripR,
+.levelR,
+.belly,
+.bow,
+.head,
+.ears,
+.face,
+.snout,
+.browL,
+.browR {
+  transform-box: view-box;
+  transition: transform var(--companion-glide) var(--ease-out);
+}
+
+.shadow {
+  fill: var(--teddy-shadow);
+  transform-box: view-box;
+  transform-origin: 60px 113.5px;
+  transition:
+    transform var(--companion-glide) var(--ease-out),
+    opacity var(--companion-fade) linear;
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    opacity: 0;
+  }
+
+  .companion[data-pose='sit'] & {
+    transform: scaleX(1.25);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbShadow 2.8s linear both;
+  }
+}
+
+.lean {
+  transform-origin: 60px 112px;
+
+  .companion[data-pose='climb'] & {
+    animation: climbLean 2.8s ease-in-out both;
+  }
+}
+
+.motion {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 6.4s ease-in-out infinite alternate;
+
+  .companion[data-pose='climb'] & {
+    animation: none;
+  }
+
+  .companion[data-pose='walk'] & {
+    animation: waddle 0.9s linear infinite;
+  }
+
+  .companion[data-pose='wave'] & {
+    animation: happy 0.84s ease-in-out infinite alternate;
+  }
+
+  .companion[data-pose='peek'] & {
+    animation: peek 5s var(--ease-out) infinite;
+  }
+
+  .companion[data-pose='shrug'] & {
+    animation: shrugBody 2.6s ease-in-out infinite;
+  }
+}
+
+.legs {
+  transition:
+    transform var(--companion-glide) var(--ease-out),
+    opacity var(--companion-fade) linear;
+
+  .companion:is([data-pose='peek'], [data-pose='hang'], [data-pose='sit']) & {
+    opacity: 0;
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbLegs 2.8s ease-in-out both;
+  }
+}
+
+.legL {
+  transform-origin: 50px 88px;
+
+  .companion[data-pose='climb'] & {
+    animation: climbLegL 2.8s ease-in-out both;
+  }
+}
+
+.legR {
+  transform-origin: 70px 88px;
+}
+
+.stepL,
+.stepR {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.stepL {
+  .companion[data-pose='walk'] & {
+    animation: stepL 0.9s ease-in-out infinite;
+  }
+}
+
+.stepR {
+  .companion[data-pose='walk'] & {
+    animation: stepR 0.9s ease-in-out infinite;
+  }
+}
+
+.body {
+  transform-origin: 60px 105px;
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    transform: translateY(46px);
+  }
+
+  .companion[data-pose='sit'] & {
+    transform: translateY(4px);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbBody 2.8s ease-in-out both;
+  }
+}
+
+.torso {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: breathe 3.2s ease-in-out infinite alternate;
+}
+
+.seat {
+  opacity: 0;
+  transition: opacity var(--companion-fade) linear;
+
+  .companion[data-pose='sit'] & {
+    opacity: 1;
+  }
+}
+
+.soleL,
+.soleR {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.soleL {
+  .companion[data-pose='sit'] & {
+    animation: tapL 3.4s ease-in-out infinite;
+  }
+}
+
+.soleR {
+  .companion[data-pose='sit'] & {
+    animation: tapR 4.1s ease-in-out infinite;
+  }
+}
+
+.bellyBob {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+
+  .companion[data-pose='walk'] & {
+    animation: bellyBob 0.45s ease-in-out -0.08s infinite alternate;
+  }
+}
+
+.bowJiggle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+
+  .companion[data-pose='walk'] & {
+    animation: bowBob 0.45s ease-in-out -0.1s infinite alternate;
+  }
+
+  .companion[data-pose='wave'] & {
+    animation: bowJiggle 0.4s ease-in-out 0.3s infinite alternate;
+  }
+}
+
+/* ---------- Arms ---------- */
+
+.armL,
+.swingL {
+  transform-origin: 40px 70px;
+}
+
+.foreL,
+.waveL {
+  transform-origin: 36.5px 81px;
+}
+
+.armR,
+.swingR {
+  transform-origin: 80px 70px;
+}
+
+.foreR,
+.waveR {
+  transform-origin: 83.5px 81px;
+}
+
+.armL {
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    transform: rotate(68deg);
+  }
+
+  .companion[data-pose='sit'] & {
+    transform: rotate(-24deg);
+  }
+
+  .companion[data-pose='shrug'] & {
+    transform: rotate(30deg);
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    transform: rotate(95deg);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbArmL 2.8s linear both;
+  }
+}
+
+.foreL {
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    transform: rotate(118deg);
+  }
+
+  .companion[data-pose='shrug'] & {
+    transform: rotate(105deg);
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    transform: rotate(60deg);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbForeL 2.8s linear both;
+  }
+}
+
+.armR {
+  .companion[data-pose='wave'] & {
+    transform: rotate(-95deg);
+  }
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    transform: rotate(-68deg);
+  }
+
+  .companion[data-pose='shrug'] & {
+    transform: rotate(-30deg);
+  }
+
+  .companion[data-pose='sit'] & {
+    transform: rotate(24deg);
+  }
+
+  .companion[data-holding='lamp'] & {
+    transform: rotate(-38deg);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbArmR 2.8s linear both;
+  }
+}
+
+.foreR {
+  .companion[data-pose='wave'] & {
+    transform: rotate(-60deg);
+  }
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    transform: rotate(-118deg);
+  }
+
+  .companion[data-pose='shrug'] & {
+    transform: rotate(-105deg);
+  }
+
+  .companion[data-holding='lamp'] & {
+    transform: rotate(-24deg);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbForeR 2.8s linear both;
+  }
+}
+
+.swingL {
+  animation: armIdleL 3.2s ease-in-out infinite alternate;
+
+  .companion[data-pose='walk'] & {
+    animation: swingL 0.9s ease-in-out infinite;
+  }
+
+  .companion[data-pose='shrug'] & {
+    animation: shrugArmL 2.6s ease-in-out infinite;
+  }
+}
+
+.swingR {
+  animation: armIdleR 3.2s ease-in-out infinite alternate;
+
+  .companion[data-pose='walk'] & {
+    animation: swingR 0.9s ease-in-out infinite;
+  }
+
+  .companion[data-pose='shrug'] & {
+    animation: shrugArmR 2.6s ease-in-out infinite;
+  }
+
+  /* The surrounding scene relies on the 4 s sweep */
+  .companion[data-pose='search'] & {
+    animation: sweep 4s ease-in-out infinite;
+  }
+}
+
+.swingL,
+.swingR {
+  .companion:is([data-pose='climb'], [data-pose='peek'], [data-pose='hang']) & {
+    animation: none;
+  }
+}
+
+.waveL {
+  .companion[data-pose='walk'] & {
+    animation: swingForeL 0.9s ease-in-out -0.78s infinite;
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    animation: waveLeft 0.4s ease-in-out 0.3s infinite alternate;
+  }
+
+  .companion[data-pose='shrug'] & {
+    animation: shrugForeL 2.6s ease-in-out infinite;
+  }
+}
+
+.waveR {
+  .companion[data-pose='walk'] & {
+    animation: swingForeR 0.9s ease-in-out -0.78s infinite;
+  }
+
+  .companion[data-pose='wave'][data-holding='none'] & {
+    animation: waveRight 0.4s ease-in-out 0.3s infinite alternate;
+  }
+
+  .companion[data-pose='shrug'] & {
+    animation: shrugForeR 2.6s ease-in-out infinite;
+  }
+}
+
+.lamp {
+  opacity: 0;
+  transition: opacity var(--companion-fade) linear;
+
+  .companion[data-holding='lamp'] & {
+    opacity: 1;
+  }
+
+  /* Hidden by opacity alone, its beam would still take taps */
+  .companion:not([data-holding='lamp']) & {
+    pointer-events: none;
+  }
+}
+
+.gripL,
+.gripR {
+  opacity: 0;
+  transition: opacity var(--companion-fade) linear;
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    opacity: 1;
+  }
+}
+
+.gripL,
+.levelL {
+  transform-origin: 35px 92px;
+}
+
+.gripR,
+.levelR {
+  transform-origin: 85px 92px;
+}
+
+.gripL {
+  .companion[data-pose='climb'] & {
+    animation: climbGripL 2.8s linear both;
+  }
+}
+
+.gripR {
+  .companion[data-pose='climb'] & {
+    animation: climbGripR 2.8s linear both;
+  }
+}
+
+.levelL {
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    transform: rotate(-186deg);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbLevelL 2.8s linear both;
+  }
+}
+
+.levelR {
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    transform: rotate(186deg);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbLevelR 2.8s linear both;
+  }
+}
+
+/* ---------- Turning to the side ---------- */
+
+.belly {
+  .companion[data-pose='walk'] & {
+    transform: translateX(3px);
+  }
+
+  .companion[data-pose='search'] & {
+    transform: translateX(1.8px);
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    transform: translateX(1px);
+  }
+}
+
+.bow {
+  .companion[data-pose='walk'] & {
+    transform: translateX(3.75px);
+  }
+
+  .companion[data-pose='search'] & {
+    transform: translateX(2.25px);
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    transform: translateX(1.25px);
+  }
+}
+
+.ears {
+  .companion[data-pose='walk'] & {
+    transform: translateX(-2.25px);
+  }
+
+  .companion[data-pose='search'] & {
+    transform: translateX(-1.35px);
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    transform: translateX(-0.75px);
+  }
+}
+
+.face {
+  .companion[data-pose='walk'] & {
+    transform: translateX(4.5px);
+  }
+
+  .companion[data-pose='search'] & {
+    transform: translateX(2.7px);
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    transform: translateX(1.5px);
+  }
+}
+
+.snout {
+  .companion[data-pose='walk'] & {
+    transform: translateX(2.25px);
+  }
+
+  .companion[data-pose='search'] & {
+    transform: translateX(1.35px);
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    transform: translateX(0.75px);
+  }
+}
+
+.shade {
+  fill: var(--fur-dark);
+  opacity: 0;
+  transition: opacity var(--companion-fade) linear;
+
+  .companion[data-pose='walk'] & {
+    opacity: 0.38;
+  }
+
+  .companion[data-pose='search'] & {
+    opacity: 0.23;
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    opacity: 0.13;
+  }
+}
+
+/* ---------- Head ---------- */
+
+.head {
+  transform-origin: 60px 60px;
+
+  .companion[data-pose='wave'] & {
+    transform: rotate(4deg);
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    transform: rotate(-4deg);
+  }
+
+  .companion[data-pose='shrug'] & {
+    transform: rotate(6deg);
+  }
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    transform: translateY(52px);
+  }
+
+  .companion[data-pose='sit'] & {
+    transform: translateY(6px);
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbHead 2.8s ease-in-out both;
+  }
+}
+
+.nod {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: nod 3.2s ease-in-out infinite alternate;
+
+  .companion[data-pose='walk'] & {
+    animation: walkHead 0.9s ease-in-out infinite;
+  }
+
+  .companion[data-pose='wave'] & {
+    animation: waveHead 0.8s ease-in-out infinite alternate;
+  }
+
+  .companion[data-pose='wave'][data-holding='lamp'] & {
+    animation: waveHeadLeft 0.8s ease-in-out infinite alternate;
+  }
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    animation: peekHead 5s ease-in-out infinite;
+  }
+
+  .companion[data-pose='search'] & {
+    animation: sweepHead 4s ease-in-out infinite;
+  }
+
+  .companion[data-pose='shrug'] & {
+    animation: shrugHead 2.6s ease-in-out infinite;
+  }
+}
+
+.earL,
+.earR {
+  transform-box: fill-box;
+  transition: transform var(--companion-glide) var(--ease-out);
+
+  .companion[data-pose='walk'] & {
+    animation: earLag 0.9s ease-in-out infinite;
+  }
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    animation: peekEars 5s ease-in-out infinite;
+  }
+
+  .companion[data-pose='wave'] & {
+    animation: none;
+  }
+}
+
+.earL {
+  transform-origin: 80% 80%;
+  animation: earTwitch 6.8s ease-in-out infinite;
+
+  .companion[data-pose='wave'] & {
+    transform: rotate(5deg);
+  }
+}
+
+.earR {
+  transform-origin: 20% 80%;
+  animation: earTwitchRight 9.1s ease-in-out infinite;
+
+  .companion[data-pose='wave'] & {
+    transform: rotate(-5deg);
+  }
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: blink 6.4s linear infinite;
+  transition: opacity var(--companion-fade) linear;
+
+  .companion[data-pose='wave'] & {
+    opacity: 0;
+  }
+}
+
+.eyesHappy {
+  fill: none;
+  stroke: var(--teddy-eye-rim);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity var(--companion-fade) linear;
+
+  .companion[data-pose='wave'] & {
+    opacity: 1;
+  }
+}
+
+.pupils {
+  transform-box: fill-box;
+  animation: glance 9.6s ease-in-out infinite;
+
+  .companion:is([data-pose='peek'], [data-pose='hang']) & {
+    animation: look 5s ease-in-out infinite;
+  }
+
+  .companion[data-pose='search'] & {
+    animation: sweepEyes 4s ease-in-out infinite;
+  }
+}
+
+/* ---------- Expressions ---------- */
+
+.mouthClosed,
+.mouthOpen,
+.mouthPuzzled,
+.mouthFocus,
+.mouthAha,
+.browsRaised,
+.browL,
+.browR,
+.ask {
+  transition: opacity var(--companion-fade) linear;
+}
+
+.mouthClosed,
+.mouthPuzzled,
+.mouthFocus,
+.browsRaised,
+.browL,
+.browR {
+  fill: none;
+  stroke: var(--teddy-eye);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mouthClosed,
+.mouthPuzzled,
+.mouthFocus {
+  stroke-width: 1.4;
+}
+
+.browsRaised,
+.browL,
+.browR {
+  stroke-width: 1.7;
+}
+
+.mouthClosed {
+  .companion:is([data-pose='wave'], [data-pose='shrug'], [data-pose='search']) &,
+  .companion[data-pose='walk'][data-holding='lamp'] & {
+    opacity: 0;
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbRelax 2.8s linear both;
+  }
+}
+
+.mouthOpen {
+  opacity: 0;
+
+  .companion[data-pose='wave'] & {
+    opacity: 1;
+  }
+}
+
+.mouthInside {
+  fill: var(--teddy-mouth);
+}
+
+.tongue {
+  fill: var(--teddy-tongue);
+}
+
+.mouthPuzzled,
+.browsRaised {
+  opacity: 0;
+
+  .companion[data-pose='shrug'] & {
+    opacity: 1;
+  }
+}
+
+.mouthFocus,
+.browL,
+.browR {
+  opacity: 0;
+
+  .companion:is([data-pose='search'], [data-pose='climb']) &,
+  .companion[data-pose='walk'][data-holding='lamp'] & {
+    opacity: 1;
+  }
+
+  .companion[data-pose='climb'] & {
+    animation: climbStrain 2.8s linear both;
+  }
+}
+
+.mouthFocus {
+  .companion[data-pose='search'] & {
+    animation: focus 4s ease-in-out infinite;
+  }
+}
+
+.mouthAha {
+  fill: var(--teddy-mouth);
+  opacity: 0;
+
+  .companion[data-pose='search'] & {
+    animation: aha 4s ease-in-out infinite;
+  }
+}
+
+.browL {
+  transform-origin: 48.4px 32px;
+  transform: translateY(1.6px) rotate(9deg);
+
+  .companion[data-pose='search'] & {
+    animation: browLeft 4s ease-in-out infinite;
+  }
+}
+
+.browR {
+  transform-origin: 71.6px 32px;
+  transform: translateY(1.6px) rotate(-9deg);
+
+  .companion[data-pose='search'] & {
+    animation: browRight 4s ease-in-out infinite;
+  }
+}
+
+.ask {
+  opacity: 0;
+  fill: currentColor;
+  stroke: currentColor;
+
+  .companion[data-pose='shrug'] & {
+    opacity: 1;
+  }
+
+  /* Hidden by opacity alone, it would still take taps */
+  .companion:not([data-pose='shrug']) & {
+    pointer-events: none;
+  }
+
+  & path {
+    fill: none;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+  }
+
+  & circle {
+    stroke: none;
+  }
+}
+
+.askBob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+
+  .companion[data-pose='shrug'] & {
+    animation: ask 2.6s ease-in-out infinite;
+  }
+}
+
+/* ---------- Loops ---------- */
+
+@keyframes breathe {
+  to {
+    transform: scale(1.018, 1.034);
+  }
+}
+
+@keyframes nod {
+  to {
+    transform: translateY(-0.9px) rotate(0.5deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-0.8deg);
+  }
+
+  to {
+    transform: rotate(0.8deg);
+  }
+}
+
+@keyframes armIdleL {
+  to {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes armIdleR {
+  to {
+    transform: rotate(-2.2deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  38%,
+  41%,
+  83%,
+  85.4%,
+  88.2%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  39.5%,
+  84.2%,
+  87% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes glance {
+  0%,
+  54%,
+  72%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  60%,
+  66% {
+    transform: translate(1.9px, 0.4px);
+  }
+}
+
+@keyframes earTwitchRight {
+  0%,
+  76%,
+  100% {
+    transform: rotate(0);
+  }
+
+  79% {
+    transform: rotate(16deg);
+  }
+
+  82% {
+    transform: rotate(-5deg);
+  }
+
+  85% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes earTwitch {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+
+  89% {
+    transform: rotate(-16deg);
+  }
+
+  92% {
+    transform: rotate(5deg);
+  }
+
+  95% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes tapL {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  78% {
+    transform: rotate(-9deg);
+  }
+  86% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes tapR {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  68% {
+    transform: rotate(9deg);
+  }
+  76% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes waveRight {
+  from {
+    transform: rotate(-24deg);
+  }
+
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes waveLeft {
+  from {
+    transform: rotate(24deg);
+  }
+
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes happy {
+  from {
+    transform: rotate(-2deg) translateY(0);
+  }
+
+  to {
+    transform: rotate(2deg) translateY(-1.2px);
+  }
+}
+
+@keyframes waveHead {
+  from {
+    transform: rotate(-1.5deg);
+  }
+
+  to {
+    transform: rotate(3.5deg) translateY(-0.6px);
+  }
+}
+
+@keyframes waveHeadLeft {
+  from {
+    transform: rotate(1.5deg);
+  }
+
+  to {
+    transform: rotate(-3.5deg) translateY(-0.6px);
+  }
+}
+
+@keyframes bowJiggle {
+  from {
+    transform: rotate(-4deg);
+  }
+
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes waddle {
+  0% {
+    transform: translateY(0) rotate(-4deg) scale(1.025, 0.965);
+  }
+
+  12% {
+    transform: translateY(-2.4px) rotate(-2.4deg) scale(0.995, 1.015);
+  }
+
+  25% {
+    transform: translateY(-3.4px) rotate(0) scale(0.98, 1.03);
+  }
+
+  38% {
+    transform: translateY(-1.6px) rotate(2.4deg) scale(1, 1);
+  }
+
+  50% {
+    transform: translateY(0) rotate(4deg) scale(1.025, 0.965);
+  }
+
+  62% {
+    transform: translateY(-2.4px) rotate(2.4deg) scale(0.995, 1.015);
+  }
+
+  75% {
+    transform: translateY(-3.4px) rotate(0) scale(0.98, 1.03);
+  }
+
+  88% {
+    transform: translateY(-1.6px) rotate(-2.4deg) scale(1, 1);
+  }
+
+  100% {
+    transform: translateY(0) rotate(-4deg) scale(1.025, 0.965);
+  }
+}
+
+@keyframes walkHead {
+  0%,
+  100% {
+    transform: translateY(0.6px) rotate(1.6deg);
+  }
+
+  10% {
+    transform: translateY(1.5px) rotate(1deg);
+  }
+
+  35% {
+    transform: translateY(-1.3px) rotate(-0.6deg);
+  }
+
+  50% {
+    transform: translateY(0.6px) rotate(-1.6deg);
+  }
+
+  60% {
+    transform: translateY(1.5px) rotate(-1deg);
+  }
+
+  85% {
+    transform: translateY(-1.3px) rotate(0.6deg);
+  }
+}
+
+@keyframes stepL {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  25% {
+    transform: translateY(-5.5px) rotate(-4deg);
+  }
+}
+
+@keyframes stepR {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  75% {
+    transform: translateY(-5.5px) rotate(4deg);
+  }
+}
+
+@keyframes swingL {
+  0%,
+  100% {
+    transform: rotate(12deg);
+  }
+
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes swingR {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes swingForeL {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes swingForeR {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes bellyBob {
+  from {
+    transform: scale(1, 1);
+  }
+
+  to {
+    transform: scale(1.03, 0.97) translateY(0.6px);
+  }
+}
+
+@keyframes bowBob {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+
+  to {
+    transform: translateY(0.9px) rotate(2deg);
+  }
+}
+
+@keyframes earLag {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes peek {
+  0%,
+  8% {
+    transform: translateY(46px);
+  }
+
+  22%,
+  78% {
+    transform: translateY(0);
+  }
+
+  86%,
+  100% {
+    transform: translateY(46px);
+  }
+}
+
+@keyframes look {
+  0%,
+  34%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+
+  40%,
+  52% {
+    transform: translateX(-2.4px);
+  }
+
+  58%,
+  64% {
+    transform: translateX(2.4px);
+  }
+}
+
+@keyframes peekHead {
+  0%,
+  32%,
+  72%,
+  100% {
+    transform: rotate(0);
+  }
+
+  40%,
+  52% {
+    transform: rotate(-4deg);
+  }
+
+  58%,
+  64% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes peekEars {
+  0%,
+  8%,
+  88%,
+  100% {
+    transform: scale(1);
+  }
+
+  20%,
+  78% {
+    transform: scale(1.07);
+  }
+}
+
+/* ErrorScene.module.css relies on the beam hitting the floor from 40 to 55 % */
+@keyframes sweep {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+
+  40%,
+  55% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes sweepHead {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  40%,
+  55% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes sweepEyes {
+  0%,
+  100% {
+    transform: translateX(-1.6px);
+  }
+
+  40%,
+  55% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes focus {
+  0%,
+  34%,
+  64%,
+  100% {
+    opacity: 1;
+  }
+
+  42%,
+  56% {
+    opacity: 0;
+  }
+}
+
+@keyframes aha {
+  0%,
+  34%,
+  64%,
+  100% {
+    opacity: 0;
+  }
+
+  42%,
+  56% {
+    opacity: 1;
+  }
+}
+
+@keyframes browLeft {
+  0%,
+  32%,
+  66%,
+  100% {
+    transform: translateY(1.6px) rotate(9deg);
+  }
+
+  43%,
+  55% {
+    transform: translateY(-2.6px) rotate(-5deg);
+  }
+}
+
+@keyframes browRight {
+  0%,
+  32%,
+  66%,
+  100% {
+    transform: translateY(1.6px) rotate(-9deg);
+  }
+
+  43%,
+  55% {
+    transform: translateY(-2.6px) rotate(5deg);
+  }
+}
+
+@keyframes shrugBody {
+  0%,
+  8%,
+  62%,
+  100% {
+    transform: translateY(0);
+  }
+
+  18%,
+  46% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes shrugArmL {
+  0%,
+  8%,
+  62%,
+  100% {
+    transform: rotate(0);
+  }
+
+  18%,
+  46% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes shrugArmR {
+  0%,
+  8%,
+  62%,
+  100% {
+    transform: rotate(0);
+  }
+
+  18%,
+  46% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes shrugForeL {
+  0%,
+  8%,
+  62%,
+  100% {
+    transform: rotate(0);
+  }
+
+  18%,
+  46% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes shrugForeR {
+  0%,
+  8%,
+  62%,
+  100% {
+    transform: rotate(0);
+  }
+
+  18%,
+  46% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes shrugHead {
+  0%,
+  8%,
+  62%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  18%,
+  46% {
+    transform: translateY(2.4px) rotate(-5deg);
+  }
+}
+
+@keyframes ask {
+  0%,
+  10% {
+    transform: translateY(3px) scale(0.7);
+    opacity: 0;
+  }
+
+  22%,
+  72% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  92%,
+  100% {
+    transform: translateY(-2px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Tail and whiskers ---------- */
+
+.tailStand,
+.tailSit {
+  transition: opacity var(--companion-fade) linear;
+}
+
+.tailStand {
+  .companion[data-pose='sit'] & {
+    opacity: 0;
+  }
+}
+
+.tailSit {
+  opacity: 0;
+
+  .companion[data-pose='sit'] & {
+    opacity: 1;
+  }
+}
+
+.tail,
+.tailTip,
+.sitTip,
+.whiskersL,
+.whiskersR {
+  transform-box: view-box;
+}
+
+.tail,
+.tailTip {
+  animation-duration: 3.6s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+
+  .companion[data-pose='walk'] & {
+    animation-duration: 0.9s;
+  }
+
+  .companion[data-pose='wave'] & {
+    animation-duration: 0.6s;
+  }
+}
+
+.tail {
+  transform-origin: 70px 99px;
+  animation-name: tail;
+}
+
+/* The tip swings a beat behind the tail */
+.tailTip {
+  transform-origin: 96.5px 84px;
+  animation-name: tailTip;
+  animation-delay: -0.5s;
+}
+
+.sitTip {
+  transform-origin: 61.2px 109.6px;
+  animation: sitTip 5.2s ease-in-out infinite;
+}
+
+.whiskersL {
+  transform-origin: 51px 58px;
+  animation: whiskersL 7.4s ease-in-out infinite;
+}
+
+.whiskersR {
+  transform-origin: 69px 58px;
+  animation: whiskersR 7.4s ease-in-out infinite;
+}
+
+@keyframes tail {
+  from {
+    transform: rotate(-4deg);
+  }
+
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes tailTip {
+  from {
+    transform: rotate(-10deg);
+  }
+
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes sitTip {
+  0%,
+  64%,
+  88%,
+  100% {
+    transform: rotate(0);
+  }
+
+  70% {
+    transform: rotate(-16deg);
+  }
+
+  76% {
+    transform: rotate(8deg);
+  }
+
+  82% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes whiskersL {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+
+  83% {
+    transform: rotate(7deg);
+  }
+
+  86% {
+    transform: rotate(-3deg);
+  }
+
+  89% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes whiskersR {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+
+  83% {
+    transform: rotate(-7deg);
+  }
+
+  86% {
+    transform: rotate(3deg);
+  }
+
+  89% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* ---------- Climbing onto an edge ---------- */
+
+/* Arm angles are sampled to keep the paws on the edge as the body rises */
+
+@keyframes climbShadow {
+  0%,
+  80% {
+    opacity: 0;
+  }
+
+  95%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes climbStrain {
+  0%,
+  76% {
+    opacity: 1;
+  }
+
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes climbRelax {
+  0%,
+  76% {
+    opacity: 0;
+  }
+
+  90%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes climbBody {
+  0% {
+    transform: translateY(46px) scaleY(1);
+  }
+
+  10% {
+    transform: translateY(50px) scaleY(0.96);
+  }
+
+  20% {
+    transform: translateY(49px) scaleY(0.98);
+  }
+
+  50% {
+    transform: translateY(15px) scaleY(1);
+  }
+
+  60% {
+    transform: translateY(11px) scaleY(1);
+  }
+
+  80% {
+    transform: translateY(-3px) scaleY(1.035);
+  }
+
+  90% {
+    transform: translateY(1px) scaleY(0.975);
+  }
+
+  100% {
+    transform: translateY(0px) scaleY(1);
+  }
+}
+
+@keyframes climbLegs {
+  0% {
+    transform: translateY(46px);
+  }
+
+  10% {
+    transform: translateY(50px);
+  }
+
+  20% {
+    transform: translateY(49px);
+  }
+
+  50% {
+    transform: translateY(15px);
+  }
+
+  60% {
+    transform: translateY(11px);
+  }
+
+  80% {
+    transform: translateY(-3px);
+  }
+
+  90% {
+    transform: translateY(1px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes climbHead {
+  0% {
+    transform: translate(0, 52px) rotate(0deg);
+  }
+
+  15% {
+    transform: translate(0, 54.7px) rotate(-2deg);
+  }
+
+  25% {
+    transform: translate(0, 52.9px) rotate(-3deg);
+  }
+
+  55% {
+    transform: translate(0, 16.3px) rotate(-4deg);
+  }
+
+  65% {
+    transform: translate(0, 11.4px) rotate(4deg);
+  }
+
+  85% {
+    transform: translate(0, -3px) rotate(-1deg);
+  }
+
+  95% {
+    transform: translate(0, 1px) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(0, 0px) rotate(0deg);
+  }
+}
+
+@keyframes climbLegL {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  64% {
+    transform: rotate(80deg);
+  }
+
+  80% {
+    transform: rotate(6deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes climbLean {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  64% {
+    transform: rotate(-6deg);
+  }
+
+  80% {
+    transform: rotate(2deg);
+  }
+
+  92% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes climbArmL {
+  0% {
+    transform: rotate(68deg);
+  }
+
+  4% {
+    transform: rotate(75deg);
+  }
+
+  8% {
+    transform: rotate(86deg);
+  }
+
+  12% {
+    transform: rotate(87deg);
+  }
+
+  16% {
+    transform: rotate(84deg);
+  }
+
+  20% {
+    transform: rotate(83deg);
+  }
+
+  24% {
+    transform: rotate(75deg);
+  }
+
+  28% {
+    transform: rotate(52deg);
+  }
+
+  32% {
+    transform: rotate(15deg);
+  }
+
+  36% {
+    transform: rotate(-20deg);
+  }
+
+  40% {
+    transform: rotate(-28deg);
+  }
+
+  44% {
+    transform: rotate(-20deg);
+  }
+
+  48% {
+    transform: rotate(-2deg);
+  }
+
+  52% {
+    transform: rotate(4deg);
+  }
+
+  56% {
+    transform: rotate(3deg);
+  }
+
+  60% {
+    transform: rotate(1deg);
+  }
+
+  64% {
+    transform: rotate(0deg);
+  }
+
+  72% {
+    transform: rotate(-0deg);
+  }
+
+  80% {
+    transform: rotate(-0deg);
+  }
+
+  100% {
+    transform: rotate(-0deg);
+  }
+}
+
+@keyframes climbForeL {
+  0% {
+    transform: rotate(118deg);
+  }
+
+  4% {
+    transform: rotate(110deg);
+  }
+
+  8% {
+    transform: rotate(98deg);
+  }
+
+  12% {
+    transform: rotate(96deg);
+  }
+
+  16% {
+    transform: rotate(100deg);
+  }
+
+  20% {
+    transform: rotate(102deg);
+  }
+
+  24% {
+    transform: rotate(110deg);
+  }
+
+  28% {
+    transform: rotate(130deg);
+  }
+
+  32% {
+    transform: rotate(142deg);
+  }
+
+  36% {
+    transform: rotate(134deg);
+  }
+
+  40% {
+    transform: rotate(106deg);
+  }
+
+  44% {
+    transform: rotate(70deg);
+  }
+
+  48% {
+    transform: rotate(26deg);
+  }
+
+  52% {
+    transform: rotate(12deg);
+  }
+
+  56% {
+    transform: rotate(9deg);
+  }
+
+  60% {
+    transform: rotate(5deg);
+  }
+
+  64% {
+    transform: rotate(1deg);
+  }
+
+  72% {
+    transform: rotate(0deg);
+  }
+
+  80% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes climbArmR {
+  0% {
+    transform: rotate(-68deg);
+  }
+
+  4% {
+    transform: rotate(-75deg);
+  }
+
+  8% {
+    transform: rotate(-86deg);
+  }
+
+  12% {
+    transform: rotate(-87deg);
+  }
+
+  16% {
+    transform: rotate(-84deg);
+  }
+
+  20% {
+    transform: rotate(-83deg);
+  }
+
+  24% {
+    transform: rotate(-75deg);
+  }
+
+  28% {
+    transform: rotate(-52deg);
+  }
+
+  32% {
+    transform: rotate(-15deg);
+  }
+
+  36% {
+    transform: rotate(20deg);
+  }
+
+  40% {
+    transform: rotate(28deg);
+  }
+
+  44% {
+    transform: rotate(20deg);
+  }
+
+  48% {
+    transform: rotate(2deg);
+  }
+
+  52% {
+    transform: rotate(-4deg);
+  }
+
+  56% {
+    transform: rotate(-3deg);
+  }
+
+  60% {
+    transform: rotate(-2deg);
+  }
+
+  64% {
+    transform: rotate(-1deg);
+  }
+
+  72% {
+    transform: rotate(2deg);
+  }
+
+  80% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes climbForeR {
+  0% {
+    transform: rotate(-118deg);
+  }
+
+  4% {
+    transform: rotate(-110deg);
+  }
+
+  8% {
+    transform: rotate(-98deg);
+  }
+
+  12% {
+    transform: rotate(-96deg);
+  }
+
+  16% {
+    transform: rotate(-100deg);
+  }
+
+  20% {
+    transform: rotate(-102deg);
+  }
+
+  24% {
+    transform: rotate(-110deg);
+  }
+
+  28% {
+    transform: rotate(-130deg);
+  }
+
+  32% {
+    transform: rotate(-142deg);
+  }
+
+  36% {
+    transform: rotate(-134deg);
+  }
+
+  40% {
+    transform: rotate(-106deg);
+  }
+
+  44% {
+    transform: rotate(-70deg);
+  }
+
+  48% {
+    transform: rotate(-26deg);
+  }
+
+  52% {
+    transform: rotate(-12deg);
+  }
+
+  56% {
+    transform: rotate(-10deg);
+  }
+
+  60% {
+    transform: rotate(-10deg);
+  }
+
+  64% {
+    transform: rotate(-10deg);
+  }
+
+  72% {
+    transform: rotate(-5deg);
+  }
+
+  80% {
+    transform: rotate(-0deg);
+  }
+
+  100% {
+    transform: rotate(-0deg);
+  }
+}
+
+@keyframes climbLevelL {
+  0% {
+    transform: rotate(-186deg);
+  }
+
+  4% {
+    transform: rotate(-185deg);
+  }
+
+  8% {
+    transform: rotate(-184deg);
+  }
+
+  12% {
+    transform: rotate(-183deg);
+  }
+
+  16% {
+    transform: rotate(-184deg);
+  }
+
+  20% {
+    transform: rotate(-185deg);
+  }
+
+  24% {
+    transform: rotate(-185deg);
+  }
+
+  28% {
+    transform: rotate(-182deg);
+  }
+
+  32% {
+    transform: rotate(-157deg);
+  }
+
+  36% {
+    transform: rotate(-114deg);
+  }
+
+  40% {
+    transform: rotate(-78deg);
+  }
+
+  44% {
+    transform: rotate(-50deg);
+  }
+
+  48% {
+    transform: rotate(-24deg);
+  }
+
+  52% {
+    transform: rotate(-16deg);
+  }
+
+  56% {
+    transform: rotate(-12deg);
+  }
+
+  60% {
+    transform: rotate(-6deg);
+  }
+
+  64% {
+    transform: rotate(-1deg);
+  }
+
+  72% {
+    transform: rotate(-0deg);
+  }
+
+  80% {
+    transform: rotate(-0deg);
+  }
+
+  100% {
+    transform: rotate(-0deg);
+  }
+}
+
+@keyframes climbLevelR {
+  0% {
+    transform: rotate(186deg);
+  }
+
+  4% {
+    transform: rotate(185deg);
+  }
+
+  8% {
+    transform: rotate(184deg);
+  }
+
+  12% {
+    transform: rotate(183deg);
+  }
+
+  16% {
+    transform: rotate(184deg);
+  }
+
+  20% {
+    transform: rotate(185deg);
+  }
+
+  24% {
+    transform: rotate(185deg);
+  }
+
+  28% {
+    transform: rotate(182deg);
+  }
+
+  32% {
+    transform: rotate(157deg);
+  }
+
+  36% {
+    transform: rotate(114deg);
+  }
+
+  40% {
+    transform: rotate(78deg);
+  }
+
+  44% {
+    transform: rotate(50deg);
+  }
+
+  48% {
+    transform: rotate(24deg);
+  }
+
+  52% {
+    transform: rotate(16deg);
+  }
+
+  56% {
+    transform: rotate(13deg);
+  }
+
+  60% {
+    transform: rotate(12deg);
+  }
+
+  64% {
+    transform: rotate(11deg);
+  }
+
+  72% {
+    transform: rotate(4deg);
+  }
+
+  80% {
+    transform: rotate(-0deg);
+  }
+
+  100% {
+    transform: rotate(-0deg);
+  }
+}
+
+@keyframes climbGripL {
+  0%,
+  54% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  61%,
+  100% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes climbGripR {
+  0%,
+  66% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  73%,
+  100% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}

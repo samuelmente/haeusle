@@ -1,0 +1,97 @@
+.summary {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}
+
+.total {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-l);
+}
+
+.change {
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+
+  &[data-direction='more'] {
+    color: var(--active-text);
+  }
+
+  &[data-direction='less'] {
+    color: var(--done-text);
+  }
+
+  &[data-direction='same'] {
+    color: var(--muted);
+  }
+}
+
+/* ---------- Bar ---------- */
+
+.bar {
+  composes: track from '../../../styles/bars.module.css';
+
+  margin-block-start: var(--space-m);
+  border-radius: var(--radius-full);
+}
+
+/* No ink on the bar, so berry keeps its dark fill */
+.segment {
+  composes: tone from '../../../styles/tones.module.css';
+
+  flex: var(--share) 1 0;
+  background: var(--tone-fill);
+
+  &[data-tone='berry'] {
+    background: var(--berry);
+  }
+}
+
+/* ---------- Legend ---------- */
+
+.legend {
+  margin-block-start: var(--space-xs);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2xs) var(--space-s);
+  padding-block: var(--space-m);
+
+  & + & {
+    border-block-start: var(--border-width) solid var(--divider);
+  }
+}
+
+.amount {
+  composes: amount from '../../../styles/rows.module.css';
+}
+
+.costs {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-l);
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.cost {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+/* The amount follows a space, so only a long word breaks */
+.text {
+  overflow-wrap: anywhere;
+}

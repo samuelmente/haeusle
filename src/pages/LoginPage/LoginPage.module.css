@@ -1,0 +1,33 @@
+.page {
+  composes: standalone from '../../styles/pages.module.css';
+
+  &[data-phase='intro'] {
+    justify-content: center;
+  }
+}
+
+.actions {
+  composes: actions from '../../styles/pages.module.css';
+}
+
+.content {
+  composes: content from '../../styles/pages.module.css';
+}
+
+.scene {
+  inline-size: min(50%, calc(6 * var(--space-2xl)));
+  align-self: center;
+}
+
+.title {
+  align-self: center;
+  font-size: var(--text-3xl);
+}
+
+/* ---------- From intro to form ---------- */
+
+::view-transition-group(login-scene),
+::view-transition-group(login-wordmark) {
+  animation-duration: var(--duration-glide);
+  animation-timing-function: var(--ease-out);
+}

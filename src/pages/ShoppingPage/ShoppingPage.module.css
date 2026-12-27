@@ -1,0 +1,10 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+
+  /* The heading below brings its own distance, too much under the shops */
+  &:has(> * + *) {
+    margin-block-end: calc(-1 * var(--space-m));
+  }
+}

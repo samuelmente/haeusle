@@ -1,0 +1,63 @@
+.form {
+  composes: pageForm from '../../styles/inputs.module.css';
+}
+
+.group {
+  composes: field from '../../styles/inputs.module.css';
+}
+
+.amount {
+  composes: field from '../../styles/inputs.module.css';
+
+  align-items: flex-start;
+}
+
+/* ---------- Contract ---------- */
+
+.contract {
+  composes: disclosure from '../../styles/disclosure.module.css';
+
+  padding-block-start: var(--space-l);
+  border-block-start: var(--border-width) solid var(--divider);
+}
+
+.summary {
+  composes: summary from '../../styles/disclosure.module.css';
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-block-size: var(--tap-target);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-s);
+
+  & svg {
+    transition: rotate var(--duration-medium) var(--ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .contract[open] & svg {
+    rotate: 90deg;
+  }
+}
+
+.contractFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block-start: var(--space-l);
+}
+
+/* Aligned at the top, so an error under the number leaves the units in place */
+.notice {
+  display: grid;
+  grid-template-columns: var(--short-field-width) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-s);
+}

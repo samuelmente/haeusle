@@ -1,0 +1,33 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.label {
+  composes: legend from '../../../styles/inputs.module.css';
+
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}
+
+.box {
+  display: flex;
+  /* Kopieren stays on the first line of a long command */
+  align-items: flex-start;
+  gap: var(--space-s);
+  padding-inline: var(--space-m) var(--space-s);
+  border: var(--border-width) solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.value {
+  flex-grow: 1;
+  min-inline-size: 0;
+  padding-block: var(--space-m);
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}

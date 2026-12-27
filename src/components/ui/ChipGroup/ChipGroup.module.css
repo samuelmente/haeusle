@@ -1,0 +1,87 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.legend {
+  composes: legend from '../../../styles/inputs.module.css';
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  /* Wrapped rows need room for both tap areas, or the lower chip takes taps meant for the upper one */
+  gap: var(--space-m) var(--space-s);
+
+  /* Room for the edge, the focus outline and the tap area, which the scroller would clip. Below, part of it stays as distance */
+  &[data-layout='scroll'] {
+    --scroll-bleed: max(var(--space-xs), var(--page-gutter, 0px));
+
+    flex-wrap: nowrap;
+    margin: calc(-1 * var(--space-s)) calc(-1 * var(--scroll-bleed)) calc(-1 * var(--space-xs));
+    padding: var(--space-s) var(--scroll-bleed);
+    overflow-x: auto;
+  }
+}
+
+.chip {
+  composes: chip from '../../../styles/chips.module.css';
+  composes: focusLift chosen press from '../../../styles/inputs.module.css';
+  --chip-lift: var(--lift-xs);
+  --focus-lift-edge: var(--chip-lift);
+  --chosen-depth: var(--chip-lift);
+
+  border: var(--border-width) solid var(--control-line);
+  background: var(--surface);
+  box-shadow: 0 var(--chip-lift) 0 var(--shadow);
+  cursor: pointer;
+
+  &:has(:checked:focus-visible) {
+    outline: var(--border-width) solid var(--focus-ring);
+    outline-offset: var(--border-width);
+  }
+
+  [data-layout='scroll'] & {
+    --chip-lift: var(--lift-s);
+
+    flex-shrink: 0;
+    gap: var(--space-s);
+    min-block-size: var(--tap-target);
+    border-radius: var(--radius-m);
+    white-space: nowrap;
+  }
+
+  &:active {
+    box-shadow: none;
+    translate: 0 var(--chip-lift);
+  }
+}
+
+.leading {
+  --avatar-dashed: currentcolor;
+
+  display: flex;
+  align-items: center;
+  /* Taller content like an avatar overflows the line instead of making the chip taller */
+  block-size: 1lh;
+
+  [data-layout='scroll'] & {
+    --avatar-size-small: var(--avatar-size-filter);
+  }
+}
+
+.count {
+  color: var(--muted);
+  font-weight: var(--weight-semibold);
+
+  .chip:has(:checked) & {
+    color: inherit;
+  }
+}
+
+.input {
+  composes: cover from '../../../styles/inputs.module.css';
+  z-index: 1;
+  appearance: none;
+}

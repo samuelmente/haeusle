@@ -1,0 +1,31 @@
+/* A surrounding link sets it while pressed */
+@property --tile-press {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--tap-target);
+  block-size: var(--tap-target);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  translate: 0 var(--tile-press);
+  box-shadow: 0 calc(var(--lift-xs) - var(--tile-press)) 0 var(--shadow);
+  /* Springs back on release, the link shortens it while pressed */
+  transition:
+    translate var(--tile-release, var(--duration-release))
+      var(--tile-release-ease, var(--ease-spring)),
+    box-shadow var(--tile-release, var(--duration-release))
+      var(--tile-release-ease, var(--ease-spring));
+
+  @media (prefers-reduced-motion: reduce) {
+    transition:
+      translate var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+}

@@ -1,0 +1,25 @@
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.warning {
+  /* The tab bar covers the bottom of the page, and the row of the new account then pushes the warning down */
+  scroll-margin-block-end: calc(4 * var(--tap-target) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-m);
+  font-size: var(--text-s);
+  line-height: var(--leading-normal);
+
+  & > :first-child {
+    flex-shrink: 0;
+  }
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}

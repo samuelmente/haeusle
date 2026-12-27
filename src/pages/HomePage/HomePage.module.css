@@ -1,0 +1,115 @@
+/* ---------- Layout ---------- */
+
+.layout {
+  display: contents;
+
+  @container page (width >= 46rem) {
+    display: grid;
+    grid-template-areas:
+      'daily todos'
+      'next  todos'
+      'costs todos'
+      'dev   dev';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto;
+    align-items: start;
+    column-gap: var(--space-xl);
+  }
+}
+
+/* A row gap would stay when Als Nächstes is empty, a margin goes with its section */
+.next,
+.costs,
+.dev {
+  margin-block-start: var(--space-s);
+
+  @container page (width >= 46rem) {
+    margin-block-start: var(--space-2xl);
+  }
+}
+
+.daily {
+  grid-area: daily;
+  display: contents;
+
+  @container page (width >= 46rem) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+}
+
+.todos {
+  grid-area: todos;
+
+  /* Not for the brief alone, or the list would jump when it closes */
+  .daily:has(> :not(dialog, [data-open])) + & {
+    margin-block-start: var(--space-s);
+
+    @container page (width >= 46rem) {
+      margin-block-start: 0;
+    }
+  }
+}
+
+.costs {
+  grid-area: costs;
+}
+
+.next {
+  grid-area: next;
+}
+
+.dev {
+  grid-area: dev;
+}
+
+/* ---------- Header ---------- */
+
+/* Buttons wrap above the date before it breaks, unless even a whole row is too narrow */
+.month {
+  @container page (width >= 19rem) {
+    white-space: nowrap;
+  }
+}
+
+.year {
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+}
+
+/* The plus of the tab bar covers it on phones */
+.newEntry {
+  display: none;
+
+  @container app-shell (width >= 900px) {
+    display: block;
+  }
+}
+
+/* ---------- Content ---------- */
+
+/* Keeps the figure's ears clear of the buttons beside the title */
+.bins {
+  margin-block-start: var(--space-s);
+
+  /* Below a card the ears need the room on every width */
+  @container page (width >= 46rem) {
+    &:first-child {
+      margin-block-start: 0;
+    }
+  }
+}
+
+.empty {
+  composes: empty from '../../styles/rows.module.css';
+
+  padding: var(--space-l);
+  border-block-start: var(--border-width) solid var(--divider);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}

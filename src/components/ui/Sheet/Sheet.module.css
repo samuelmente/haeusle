@@ -1,0 +1,67 @@
+.sheet {
+  --sheet-offset: 100%;
+  --sheet-closed-opacity: 1;
+  --sheet-keyboard: 0px;
+  --backdrop-enter: var(--duration-slow);
+
+  margin: auto auto 0;
+  inline-size: 100%;
+  max-inline-size: var(--content-width);
+  max-block-size: 100%;
+  /* The keyboard covers the home indicator, so its height replaces the safe area */
+  padding: 0 0
+    max(var(--space-2xl) + env(safe-area-inset-bottom), var(--space-l) + var(--sheet-keyboard));
+  border: 0;
+  border-block-start: var(--border-width) solid var(--line);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  opacity: var(--sheet-closed-opacity);
+  translate: 0 var(--sheet-offset);
+  /* A transition takes the values of its target state, so these apply when closing */
+  transition:
+    translate var(--duration-dialog-exit) var(--ease-in),
+    opacity var(--duration-dialog-exit) linear,
+    overlay var(--duration-dialog-exit),
+    display var(--duration-dialog-exit);
+  transition-behavior: allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    translate: 0;
+    transition:
+      translate var(--duration-slow) var(--ease-drawer),
+      padding-block-end var(--duration-slow) var(--ease-drawer),
+      opacity var(--duration-slow) linear,
+      overlay var(--duration-slow),
+      display var(--duration-slow);
+
+    @starting-style {
+      opacity: var(--sheet-closed-opacity);
+      translate: 0 var(--sheet-offset);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --sheet-offset: 0%;
+    --sheet-closed-opacity: 0;
+  }
+}
+
+.body {
+  padding: var(--space-s) var(--space-l) 0;
+}
+
+.handle {
+  display: block;
+  inline-size: var(--space-3xl);
+  block-size: var(--space-xs);
+  margin: 0 auto var(--space-l);
+  border-radius: var(--radius-full);
+  background: var(--divider);
+}
+
+.title {
+  margin-block-end: var(--space-l);
+  font-size: var(--text-xl);
+}

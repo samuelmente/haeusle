@@ -1,0 +1,137 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+    # A trial builds and checks everything but publishes nothing
+    branches: ['**trial']
+
+permissions:
+  contents: read
+
+env:
+  APP: ghcr.io/samuelmente/haeusle-app
+  JOBS: ghcr.io/samuelmente/haeusle-app-jobs
+
+jobs:
+  check:
+    name: check (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the version
+        run: |
+          version="$(jq -r .version package.json)"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag $GITHUB_REF_NAME does not match version $version in package.json"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      # ganigeorgiev.com is not always reachable from GitHub. Saved right away, so that a rerun after a later failure has it
+      - id: zip
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: pocketbase-zip
+          key: pocketbase-zip-${{ matrix.arch }}-${{ hashFiles('scripts/pocketbase.sh') }}
+      - run: PB_ZIP_DIR="$PWD/pocketbase-zip" sh scripts/pocketbase.sh
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.zip.outputs.cache-hit != 'true'
+        with:
+          path: pocketbase-zip
+          key: ${{ steps.zip.outputs.cache-primary-key }}
+      # Without a build cache, so that apk upgrade brings the current fixes
+      - name: Build both images
+        run: |
+          build() {
+            docker build --provenance=false \
+              --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+              --label "org.opencontainers.image.version=$VERSION" \
+              --label org.opencontainers.image.licenses=AGPL-3.0-only \
+              "$@" .
+          }
+          build --file deploy/pocketbase/Dockerfile --build-context pocketbase-zip=pocketbase-zip --tag "$APP:$VERSION"
+          build --file deploy/jobs/Dockerfile --tag "$JOBS:$VERSION"
+      - name: Start both images with an empty database
+        run: |
+          mkdir "$RUNNER_TEMP/haeusle"
+          cp compose.yaml "$RUNNER_TEMP/haeusle/"
+          sed "s/^JOBS_PASSWORD=$/JOBS_PASSWORD=$(openssl rand -hex 32)/" .env.example > "$RUNNER_TEMP/haeusle/.env"
+          cd "$RUNNER_TEMP/haeusle"
+          # Never pulls, so a version in compose.yaml other than the one just built fails
+          docker compose up --detach --wait --wait-timeout 120 --pull never
+      # jobs writes this line only after signing in to PocketBase
+      - name: Wait until jobs is signed in
+        run: |
+          cd "$RUNNER_TEMP/haeusle"
+          for _ in $(seq 30); do
+            docker compose logs jobs | grep 'jobs: running' && exit 0
+            sleep 2
+          done
+          exit 1
+      - if: failure()
+        run: |
+          cd "$RUNNER_TEMP/haeusle" && docker compose logs
+      - name: Save the checked images
+        if: github.ref_type == 'tag'
+        run: docker save "$APP:$VERSION" "$JOBS:$VERSION" | gzip > images.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref_type == 'tag'
+        with:
+          name: images-${{ matrix.arch }}
+          path: images.tar.gz
+          retention-days: 1
+
+  publish:
+    needs: check
+    if: github.ref_type == 'tag' && github.repository == 'samuelmente/haeusle'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - name: Read the section of the changelog
+        run: |
+          awk -v version="$VERSION" '/^## /{ found = ($2 == version); next } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || echo 'Keine sichtbaren Änderungen.' > "$RUNNER_TEMP/notes.md"
+      - run: gh run download "$GITHUB_RUN_ID" --dir "$RUNNER_TEMP/images"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # The very images that were checked, not a second build
+      - name: Push the images of each architecture
+        run: |
+          for arch in amd64 arm64; do
+            gunzip -c "$RUNNER_TEMP/images/images-$arch/images.tar.gz" | docker load
+            for image in "$APP" "$JOBS"; do
+              docker tag "$image:$VERSION" "$image:$VERSION-$arch"
+              docker push "$image:$VERSION-$arch"
+            done
+          done
+      - name: Join both architectures under the version
+        run: |
+          for image in "$APP" "$JOBS"; do
+            docker buildx imagetools create --tag "$image:$VERSION" "$image:$VERSION-amd64" "$image:$VERSION-arm64"
+          done
+      # Last, because installations learn of an update from the release
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+        env:
+          GH_TOKEN: ${{ github.token }}

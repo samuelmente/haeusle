@@ -1,0 +1,95 @@
+.bar {
+  composes: field from '../../../styles/inputs.module.css';
+}
+
+.label {
+  composes: fieldLabel from '../../../styles/inputs.module.css';
+}
+
+/* ---------- Track ---------- */
+
+.stage {
+  position: relative;
+}
+
+.track {
+  composes: track from '../../../styles/bars.module.css';
+
+  border-radius: var(--radius-s);
+}
+
+.segment {
+  flex: 1 1 0;
+  background: var(--surface);
+  transition: background var(--duration-medium) linear;
+
+  &[data-state='done'] {
+    background: var(--done);
+  }
+}
+
+/* ---------- Confetti ---------- */
+
+.confetti {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.piece {
+  composes: tone from '../../../styles/tones.module.css';
+  --piece: calc(sibling-index() - 1);
+  --piece-angle: calc(pi * (0.08 + 0.84 * mod(var(--piece) * 7, 18) / 17));
+  --piece-reach: calc(70px + mod(var(--piece) * 37, 60) * 1px);
+  --piece-x: calc(cos(var(--piece-angle)) * var(--piece-reach) * 1.6);
+  --piece-rise: calc(sin(var(--piece-angle)) * var(--piece-reach) * -1);
+  --piece-fall: calc(var(--piece-rise) + 90px);
+  --piece-spin: calc(225deg + mod(var(--piece) * 53, 360) * 1deg);
+
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: -5px;
+  inline-size: 10px;
+  block-size: 10px;
+  border: var(--border-width-s) solid var(--line-filled);
+  background: var(--tone-fill);
+  opacity: 0;
+  translate: 0;
+  rotate: 45deg;
+  scale: 1;
+  animation: burst 1200ms cubic-bezier(0.2, 0.7, 0.4, 1) calc(mod(var(--piece), 4) * 40ms) forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    translate: calc(var(--piece-x) * 0.7) var(--piece-rise);
+    animation: glimmer 600ms linear forwards;
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    scale: 0.3;
+  }
+
+  45% {
+    opacity: 1;
+    translate: calc(var(--piece-x) * 0.7) var(--piece-rise);
+    rotate: calc(var(--piece-spin) * 0.5);
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0;
+    translate: var(--piece-x) var(--piece-fall);
+    rotate: var(--piece-spin);
+    scale: 0.9;
+  }
+}
+
+@keyframes glimmer {
+  30% {
+    opacity: 1;
+  }
+}

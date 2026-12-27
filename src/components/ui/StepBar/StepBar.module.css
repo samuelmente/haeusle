@@ -1,0 +1,52 @@
+.steps {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.step {
+  --step-bar-fill: transparent;
+  --step-bar-line: var(--divider);
+  --step-bar-text: var(--muted);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-s);
+  min-inline-size: 0;
+  color: var(--step-bar-text);
+  font-size: var(--text-s);
+  font-weight: var(--weight-semibold);
+  transition: color var(--duration-medium) linear;
+
+  &[data-state='done'] {
+    --step-bar-fill: var(--done);
+    --step-bar-line: var(--line-filled);
+  }
+
+  &[data-state='current'] {
+    --step-bar-fill: var(--accent);
+    --step-bar-line: var(--line-filled);
+    --step-bar-text: var(--ink);
+
+    font-weight: var(--weight-heavy);
+  }
+}
+
+.bar {
+  block-size: var(--space-s);
+  border-radius: var(--radius-xs);
+  outline: var(--border-width-s) solid var(--step-bar-line);
+  background: var(--step-bar-fill);
+  transition:
+    background var(--duration-medium) linear,
+    outline-color var(--duration-medium) linear;
+}
+
+.name[data-labels='hidden'] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

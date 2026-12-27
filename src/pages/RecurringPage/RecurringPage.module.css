@@ -1,0 +1,5 @@
+.range {
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}

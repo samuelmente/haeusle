@@ -1,0 +1,40 @@
+/* No default: it would override --gable-fill inherited from a parent, like in PriorityMark */
+.gable {
+  position: relative;
+  /* clip-path cuts off a border, so the outline is the outer layer and ::after the fill */
+  background: linear-gradient(var(--gable-line) 0 0), var(--gable-fill);
+  clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%);
+  /* The color says which status, priority or bin it is */
+  forced-color-adjust: none;
+
+  &::after {
+    --wall: var(--border-width-s);
+    /* Roof slope is 0.9 on a square: an inset box would snap unevenly and thin the roof */
+    --roof: calc(var(--wall) * sqrt(1.81));
+
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gable-fill);
+    clip-path: polygon(
+      50% var(--roof),
+      calc(100% - var(--wall)) calc(45% + var(--roof) - 0.9 * var(--wall)),
+      calc(100% - var(--wall)) calc(100% - var(--wall)),
+      var(--wall) calc(100% - var(--wall)),
+      var(--wall) calc(45% + var(--roof) - 0.9 * var(--wall))
+    );
+  }
+}
+
+/* ---------- Literal text like a path or a command ---------- */
+
+.literal {
+  align-self: flex-start;
+  max-inline-size: 100%;
+  padding: var(--space-xs) var(--space-s);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-s);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: var(--text-s);
+}

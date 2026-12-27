@@ -1,0 +1,60 @@
+.row {
+  composes: flushRow from '../../../styles/rows.module.css';
+
+  /* Doubled to outrank the composed row, which the build puts after it */
+  && {
+    gap: var(--space-m);
+    padding-block: var(--space-m);
+  }
+
+  /* The checkbox's tap target already adds space beside its box */
+  &&:has(> :first-child > input[type='checkbox']) {
+    gap: var(--space-s);
+  }
+
+  & + & {
+    border-block-start: var(--border-width) solid var(--divider);
+  }
+
+  &[data-as='label'] {
+    cursor: pointer;
+  }
+
+  &&[data-density='compact'] {
+    padding-block: var(--space-s);
+    border-block-start: none;
+  }
+}
+
+.text {
+  composes: text from '../../../styles/rows.module.css';
+
+  /* Details set their own size */
+  .row[data-title-size='large'] & {
+    font-size: var(--text-l);
+  }
+}
+
+.extra {
+  composes: detail from '../../../styles/rows.module.css';
+}
+
+.end {
+  composes: end from '../../../styles/rows.module.css';
+}
+
+.amount {
+  composes: amount from '../../../styles/rows.module.css';
+
+  .row[data-density='compact'] & {
+    font-size: var(--text-m);
+    color: var(--muted);
+  }
+}
+
+/* As a flex container no line box adds height around a status mark */
+.below {
+  composes: detail from '../../../styles/rows.module.css';
+
+  display: flex;
+}

@@ -1,0 +1,48 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+
+  &[data-size='large'] {
+    font-size: var(--text-s);
+  }
+
+  &[data-tone='idle'] {
+    --gable-fill: var(--idle);
+    color: var(--idle-text);
+  }
+
+  &[data-tone='planned'] {
+    --gable-fill: var(--planned);
+    color: var(--planned-text);
+  }
+
+  &[data-tone='active'] {
+    --gable-fill: var(--active);
+    color: var(--active-text);
+  }
+
+  &[data-tone='done'] {
+    --gable-fill: var(--done);
+    color: var(--done-text);
+  }
+}
+
+/* ---------- Gable ---------- */
+
+.gable {
+  composes: gable from '../../../styles/marks.module.css';
+
+  --gable-size: var(--mark-size);
+
+  inline-size: var(--gable-size);
+  block-size: var(--gable-size);
+  flex-shrink: 0;
+
+  .mark[data-size='large'] & {
+    --gable-size: calc(var(--mark-size) * 1.6);
+  }
+}

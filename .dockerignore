@@ -1,0 +1,29 @@
+# The build runs tsc -b over all tsconfigs, so src, jobs and scripts stay in
+# Local environment and seed data
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+**/*.local
+**/*.local.json
+
+# Local data and logs
+**/pb_data
+**/.pocketbase
+**/logs
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+**/lerna-debug.log*
+
+**/node_modules
+dist
+**/.git
+.github
+deploy
+!deploy/pocketbase/start.sh
+playwright-report
+test-results
+.DS_Store

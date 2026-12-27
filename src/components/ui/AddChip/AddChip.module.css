@@ -1,0 +1,45 @@
+.chip {
+  composes: chip from '../../../styles/chips.module.css';
+  border: var(--border-width) dashed var(--control-line);
+  cursor: text;
+
+  &:focus-within {
+    border-style: solid;
+    background: var(--surface);
+  }
+
+  &:has(:focus-visible) {
+    translate: 0 calc(-1 * var(--lift-m));
+    box-shadow: 0 calc(var(--lift-xs) + var(--lift-m)) 0 var(--focus-edge);
+
+    @media (forced-colors: active) {
+      border-color: Highlight;
+    }
+  }
+}
+
+.input {
+  position: relative;
+  z-index: 1;
+  /* Matches the 16px from base.css, a smaller box would cut the text off */
+  block-size: var(--text-m);
+  margin-block: calc((var(--text-s) - var(--text-m)) / 2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  field-sizing: content;
+  min-inline-size: 3ch;
+  max-inline-size: 16ch;
+  outline: none;
+
+  &::placeholder {
+    color: var(--ink);
+    font-size: var(--text-s);
+    opacity: 1;
+  }
+
+  &:focus::placeholder {
+    color: var(--muted);
+  }
+}

@@ -1,0 +1,94 @@
+.scene {
+  --bin-scene-roll: 950ms;
+  --bin-scene-stagger: 120ms;
+
+  flex-shrink: 0;
+  overflow: visible;
+
+  &[data-size='large'] {
+    zoom: 1.5;
+  }
+}
+
+.wall {
+  fill: var(--bin-wall);
+}
+
+.wallTop {
+  fill: var(--bin-wall-top);
+}
+
+.ground {
+  fill: var(--bin-ground);
+}
+
+.street {
+  fill: var(--bin-street);
+}
+
+/* Must match STREET in BinScene.tsx */
+.roll {
+  --bin-scene-delay: 0ms;
+
+  transition: transform var(--bin-scene-roll) cubic-bezier(0.45, 0, 0.3, 1.2) var(--bin-scene-delay);
+
+  .scene[data-place='street'] & {
+    transform: translateX(28px);
+  }
+
+  &:nth-last-of-type(2) {
+    --bin-scene-delay: var(--bin-scene-stagger);
+  }
+
+  &:nth-last-of-type(3) {
+    --bin-scene-delay: calc(2 * var(--bin-scene-stagger));
+  }
+
+  &:nth-last-of-type(n + 4) {
+    --bin-scene-delay: calc(3 * var(--bin-scene-stagger));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.tilt {
+  transform-box: fill-box;
+  transform-origin: 85% 100%;
+
+  /* Two names: setting the same animation name again does not restart it */
+  @media (prefers-reduced-motion: no-preference) {
+    .scene[data-rolled='street'] & {
+      animation: tiltOut var(--bin-scene-roll) ease-in-out var(--bin-scene-delay) both;
+    }
+
+    .scene[data-rolled='wall'] & {
+      animation: tiltBack var(--bin-scene-roll) ease-in-out var(--bin-scene-delay) both;
+    }
+  }
+}
+
+@keyframes tiltOut {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  18%,
+  78% {
+    rotate: -9deg;
+  }
+}
+
+@keyframes tiltBack {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  18%,
+  78% {
+    rotate: -9deg;
+  }
+}

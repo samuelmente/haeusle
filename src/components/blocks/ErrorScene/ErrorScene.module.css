@@ -1,0 +1,153 @@
+/* Fixed height keeps room, figure and light spot on the same pixel positions */
+
+.scene {
+  --scene-walk: 2.8s;
+  --scene-walk-from: -220px;
+
+  position: relative;
+  inline-size: 100%;
+  block-size: 210px;
+  overflow: hidden;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--room-wall);
+  box-shadow: var(--edge-m);
+
+  @media (prefers-reduced-motion: reduce) {
+    --scene-walk: 1ms;
+    --scene-walk-from: 0px;
+  }
+}
+
+.floor {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 24px;
+  background: var(--room-floor);
+}
+
+.dark,
+.lit {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.dark {
+  opacity: 0.045;
+}
+
+.lit {
+  mask-image: radial-gradient(circle closest-side, black 45%, transparent);
+  mask-size: 150px 150px;
+  mask-repeat: no-repeat;
+  mask-position: 176px 100px;
+
+  .scene[data-step='walk'] & {
+    animation: spotIn var(--scene-walk) linear both;
+  }
+
+  .scene[data-step='search'] & {
+    animation: spotSweep 4s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+.socket {
+  fill: var(--room-socket);
+  stroke: var(--room-socket-edge);
+  stroke-width: 2;
+}
+
+.hole {
+  fill: var(--room-socket-hole);
+}
+
+.device {
+  fill: var(--room-device);
+}
+
+.led {
+  fill: var(--room-led);
+}
+
+.cable,
+.prongs,
+.antenna {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.cable {
+  stroke: var(--room-cable);
+  stroke-width: 3;
+}
+
+.prongs {
+  stroke: var(--room-device);
+  stroke-width: 2;
+}
+
+.antenna {
+  stroke: var(--room-device);
+  stroke-width: 2.4;
+}
+
+.companion {
+  composes: bareButton from '../../../styles/inputs.module.css';
+
+  position: absolute;
+  inset-inline-start: 30px;
+  inset-block-end: 8px;
+  inline-size: 150px;
+  block-size: 150px;
+
+  .scene[data-step='walk'] & {
+    animation: walkIn var(--scene-walk) linear both;
+  }
+
+  /* Only marks the time */
+  .scene[data-step='wave'] & {
+    animation: waveFor 2.4s linear;
+  }
+}
+
+@keyframes walkIn {
+  from {
+    translate: var(--scene-walk-from) 0;
+  }
+}
+
+@keyframes waveFor {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spotIn {
+  from {
+    mask-position: -74px 100px;
+  }
+
+  to {
+    mask-position: 176px 100px;
+  }
+}
+
+/* Must match sweep in Companion.module.css */
+@keyframes spotSweep {
+  0%,
+  100% {
+    mask-position: 182px 74px;
+  }
+
+  40%,
+  55% {
+    mask-position: 168px 120px;
+  }
+}

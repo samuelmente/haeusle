@@ -1,0 +1,16 @@
+.added {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.addedTitle {
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-none);
+}
+
+.hide {
+  align-self: flex-start;
+}

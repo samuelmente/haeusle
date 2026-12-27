@@ -1,0 +1,314 @@
+:root {
+  /* ---------- Roles ---------- */
+
+  /* index.html repeats both values as hex, the manifest the light one */
+  --bg: light-dark(oklch(95.8% 0.013 85), oklch(18% 0.014 265));
+  --surface: light-dark(oklch(99.3% 0.005 85), oklch(25% 0.016 265));
+
+  --ink: light-dark(oklch(27% 0.035 270), oklch(95% 0.012 85));
+  --muted: light-dark(oklch(45% 0.03 270), oklch(77% 0.012 265));
+  --ink-inverse: light-dark(oklch(97% 0.01 85), oklch(18% 0.014 265));
+
+  --line: light-dark(oklch(27% 0.035 270), oklch(42% 0.02 265));
+  /* Edge that shows where a control is, at least 3:1 against surface, bg, field and divider */
+  --control-line: light-dark(oklch(27% 0.035 270), oklch(60% 0.02 265));
+  --control-line-strong: light-dark(oklch(27% 0.035 270), var(--muted));
+  --shadow: light-dark(oklch(27% 0.035 270), oklch(42% 0.02 265));
+  --line-filled: light-dark(oklch(27% 0.035 270), transparent);
+  --gable-line: var(--line-filled);
+  --divider: light-dark(oklch(86% 0.018 80), oklch(32% 0.016 265));
+  --line-dashed: light-dark(oklch(60% 0.03 270), oklch(55% 0.015 265));
+
+  --field: light-dark(oklch(99% 0.02 95), oklch(22% 0.016 85));
+  --on-fill: oklch(24% 0.04 270);
+
+  --accent: oklch(70% 0.12 40);
+  --on-accent: oklch(24% 0.04 270);
+  --accent-edge: light-dark(oklch(27% 0.035 270), oklch(50% 0.11 36));
+  --focus-edge: light-dark(oklch(58% 0.14 38), oklch(70% 0.13 40));
+  --focus-ring: var(--ink);
+  --accent-text: var(--brick-text);
+
+  --danger: var(--brick);
+  --danger-text: var(--brick-text);
+
+  --backdrop: light-dark(oklch(27% 0.035 270 / 0.4), oklch(5% 0.01 265 / 0.65));
+
+  /* ---------- Palette ---------- */
+
+  --brick: light-dark(oklch(70% 0.12 40), oklch(66% 0.12 40));
+  --brick-text: light-dark(oklch(45% 0.12 38), oklch(82% 0.09 45));
+  --brick-soft: light-dark(oklch(84% 0.08 40), oklch(58% 0.1 40));
+
+  --sky: light-dark(oklch(82% 0.055 235), oklch(70% 0.065 235));
+  --sky-text: light-dark(oklch(42% 0.09 240), oklch(85% 0.06 235));
+  --sky-soft: light-dark(oklch(86% 0.05 235), oklch(58% 0.07 235));
+
+  --honey: light-dark(oklch(80% 0.1 78), oklch(76% 0.1 78));
+  --honey-text: light-dark(oklch(45% 0.1 65), oklch(86% 0.08 75));
+  --honey-soft: light-dark(oklch(88% 0.09 85), oklch(64% 0.1 80));
+  --honey-wash: light-dark(oklch(95% 0.045 85), oklch(30% 0.04 80));
+
+  --sage: light-dark(oklch(72% 0.075 150), oklch(68% 0.08 150));
+  --sage-text: light-dark(oklch(42% 0.08 152), oklch(85% 0.07 150));
+  --sage-soft: light-dark(oklch(86% 0.06 150), oklch(58% 0.07 150));
+  --sage-wash: light-dark(oklch(94% 0.035 150), oklch(31% 0.045 150));
+
+  --berry: light-dark(oklch(50% 0.07 272), oklch(64% 0.08 272));
+  --berry-soft: light-dark(oklch(80% 0.05 280), oklch(56% 0.07 280));
+
+  --linen: light-dark(oklch(90% 0.028 80), oklch(44% 0.014 265));
+  --linen-soft: light-dark(oklch(88% 0.03 80), oklch(55% 0.03 80));
+
+  /* ---------- Status ---------- */
+
+  --planned: var(--sky);
+  --planned-text: var(--sky-text);
+  --planned-soft: var(--sky-soft);
+  --active: var(--honey);
+  --active-text: var(--honey-text);
+  --active-wash: var(--honey-wash);
+  --active-soft: var(--honey-soft);
+  --done: var(--sage);
+  --done-text: var(--sage-text);
+  --done-wash: var(--sage-wash);
+  --done-soft: var(--sage-soft);
+  --idle: var(--linen);
+  --idle-text: var(--muted);
+  --idle-soft: var(--linen-soft);
+
+  /* ---------- Priority ---------- */
+
+  --priority-high: var(--brick);
+  --priority-medium: var(--honey);
+
+  /* ---------- Todo note ---------- */
+
+  --paper-margin: light-dark(oklch(84% 0.08 40), oklch(48% 0.08 38));
+  --paper-tape: light-dark(oklch(90% 0.07 85 / 0.85), oklch(52% 0.06 80 / 0.85));
+  --paper-tape-shadow: light-dark(oklch(27% 0.035 270 / 0.22), oklch(5% 0.01 265 / 0.55));
+
+  /* ---------- Bins ---------- */
+
+  --bin-grey: light-dark(oklch(62% 0.01 265), oklch(54% 0.012 265));
+  --bin-grey-side: light-dark(oklch(54% 0.01 265), oklch(46% 0.012 265));
+  --bin-grey-lid: light-dark(oklch(44% 0.012 265), oklch(39% 0.012 265));
+  --bin-brown: light-dark(oklch(58% 0.06 55), oklch(52% 0.06 55));
+  --bin-brown-side: light-dark(oklch(51% 0.06 52), oklch(45% 0.06 52));
+  --bin-brown-lid: light-dark(oklch(44% 0.06 50), oklch(39% 0.055 50));
+  --bin-blue: light-dark(oklch(66% 0.08 255), oklch(56% 0.08 255));
+  --bin-blue-side: light-dark(oklch(58% 0.08 255), oklch(48% 0.08 255));
+  --bin-blue-lid: light-dark(oklch(50% 0.08 255), oklch(42% 0.07 255));
+  --bin-yellow: light-dark(oklch(86% 0.12 95), oklch(76% 0.11 95));
+  --bin-yellow-side: light-dark(oklch(79% 0.12 90), oklch(68% 0.11 90));
+  --bin-yellow-lid: light-dark(oklch(72% 0.12 85), oklch(60% 0.1 85));
+  --bin-green: light-dark(oklch(64% 0.09 150), oklch(56% 0.09 150));
+  --bin-green-side: light-dark(oklch(56% 0.09 150), oklch(48% 0.09 150));
+  --bin-green-lid: light-dark(oklch(46% 0.08 150), oklch(40% 0.075 150));
+  --bin-wheel: light-dark(oklch(27% 0.035 270), oklch(20% 0.02 265));
+  --bin-wall: light-dark(oklch(88% 0.02 75), oklch(40% 0.02 265));
+  --bin-wall-top: light-dark(oklch(71% 0.09 33), oklch(50% 0.08 33));
+  --bin-ground: light-dark(oklch(82% 0.01 265), oklch(42% 0.012 265));
+  --bin-street: light-dark(oklch(74% 0.012 265), oklch(36% 0.012 265));
+
+  /* ---------- Companion ---------- */
+
+  /* The teddy is an illustration and keeps his colors in every theme and mode */
+  --teddy-fur: oklch(66.2% 0.088 64);
+  --teddy-fur-dark: oklch(58.5% 0.083 61);
+  --teddy-fur-mid: oklch(60.9% 0.085 61);
+  --teddy-cream: oklch(87.8% 0.057 78);
+  --teddy-ear: oklch(82.1% 0.069 70);
+  --teddy-ear-far: oklch(79.2% 0.072 67);
+  --teddy-highlight: oklch(71.7% 0.085 65);
+  --teddy-highlight-far: oklch(75.6% 0.08 66);
+  --teddy-belly-line: oklch(81.5% 0.066 75);
+  --teddy-knuckle: oklch(52.6% 0.072 58);
+  --teddy-eye: oklch(30.2% 0.026 41);
+  --teddy-glint: oklch(100% 0 0);
+  --teddy-blush: oklch(77.1% 0.091 36 / 0.5);
+  --teddy-pad: oklch(81.5% 0.066 75);
+  --teddy-form-shadow: oklch(30.2% 0.026 41 / 0.13);
+  --teddy-stitch: oklch(74.8% 0.075 72);
+  --teddy-eye-rim: oklch(21.5% 0.025 41);
+  --teddy-mouth: oklch(43% 0.091 27);
+  --teddy-tongue: oklch(77.1% 0.091 36);
+  --teddy-shadow: oklch(30.2% 0.026 41 / 0.16);
+  --teddy-bow: oklch(64% 0.154 33);
+  --teddy-bow-dark: oklch(58.6% 0.148 33);
+  --teddy-bow-knot: oklch(69.3% 0.138 35);
+  --teddy-bow-fold: oklch(56.2% 0.148 33);
+  --teddy-bow-fold-dark: oklch(50.4% 0.14 32);
+  --teddy-bow-shine: oklch(80% 0.1 36);
+  --teddy-lamp: oklch(39.9% 0.045 273);
+  --teddy-lamp-head: oklch(80.6% 0.12 82);
+  --teddy-lamp-ring: oklch(56.1% 0.051 274);
+  --teddy-beam: oklch(93.2% 0.093 92);
+
+  /* A brown tabby, keeps her colors like the teddy */
+  --cat-fur: oklch(67.9% 0.03 76);
+  --cat-fur-dark: oklch(58.4% 0.027 71);
+  --cat-fur-mid: oklch(63.6% 0.029 77);
+  --cat-cream: oklch(95.9% 0.01 82);
+  --cat-cream-far: oklch(91.1% 0.013 82);
+  --cat-pad: oklch(79.1% 0.077 15);
+  --cat-ear: oklch(81.6% 0.053 39);
+  --cat-ear-far: oklch(77.6% 0.054 39);
+  --cat-highlight: oklch(76.3% 0.027 77);
+  --cat-highlight-far: oklch(78.8% 0.026 75);
+  --cat-knuckle: oklch(44.5% 0.022 70);
+  --cat-stripe: oklch(40.8% 0.019 67);
+  --cat-nose: oklch(74.1% 0.105 12);
+  --cat-whisker: oklch(98% 0.009 85);
+  --cat-iris: oklch(69.5% 0.108 116);
+  --cat-iris-light: oklch(83.7% 0.091 112);
+  --cat-pupil: oklch(24.2% 0.024 41);
+  --cat-iris-shade: oklch(24.2% 0.024 41 / 0.22);
+  --cat-collar: oklch(58.6% 0.148 33);
+  --cat-collar-shine: oklch(64% 0.154 33);
+  --cat-bell: oklch(80.6% 0.12 82);
+  --cat-bell-dark: oklch(54.4% 0.091 82);
+  --cat-bell-shine: oklch(93.1% 0.074 90);
+
+  /* ---------- Error scene ---------- */
+
+  /* Stays dark in light mode too */
+  --room-wall: oklch(24% 0.04 265);
+  --room-floor: oklch(29% 0.035 265);
+  --room-device: oklch(85.1% 0.027 276);
+  --room-socket: oklch(88.7% 0.018 276);
+  --room-socket-edge: oklch(70.9% 0.036 274);
+  --room-socket-hole: oklch(43.6% 0.04 274);
+  --room-cable: oklch(65.5% 0.038 276);
+  --room-led: oklch(56.1% 0.051 274);
+
+  /* ---------- Type ---------- */
+
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* rem, so the system text size applies */
+  --text-xs: 0.75rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 3.5rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  --leading-none: 1;
+  --leading-tight: 1.2;
+  --leading-normal: 1.4;
+
+  --tracking-none: normal;
+  --tracking-s: -0.02em;
+  --tracking-m: -0.03em;
+  --tracking-l: -0.04em;
+
+  /* ---------- Spacing ---------- */
+
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 12px;
+  --space-l: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+
+  /* ---------- Radii ---------- */
+
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 14px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* ---------- Outline and edge ---------- */
+
+  --border-width: 2px;
+  --border-width-s: 1.5px;
+  --lift-xs: 2px;
+  --lift-s: 3px;
+  --lift-m: 4px;
+
+  --edge-xs: 0 var(--lift-xs) 0 var(--shadow);
+  --edge-s: 0 var(--lift-s) 0 var(--shadow);
+  --edge-m: 0 var(--lift-m) 0 var(--shadow);
+
+  /* ---------- Sizing ---------- */
+
+  --tap-target: 44px;
+  --chip-size: 40px;
+
+  --checkbox-size: 28px;
+  --checkbox-bleed: calc((var(--tap-target) - var(--checkbox-size)) / 2);
+  --avatar-size: 26px;
+  --avatar-size-small: 18px;
+  --avatar-size-filter: 22px;
+  --avatar-size-large: 34px;
+  --avatar-size-profile: 64px;
+  --tile-size-large: 64px;
+  --main-button-size: 58px;
+  --mark-size: 9px;
+
+  --sidebar-width: 240px;
+  --content-width: 30rem;
+  --wide-content-width: 52rem;
+  --dialog-width: 24rem;
+  --short-field-width: 8rem;
+
+  --icon-s: 18px;
+  --icon-m: 22px;
+  --icon-l: 26px;
+  --icon-xl: 38px;
+
+  /* ---------- Motion ---------- */
+
+  --duration-fast: 100ms;
+  --duration-medium: 250ms;
+  --duration-slow: 300ms;
+  --duration-exit: 200ms;
+  --duration-dialog-exit: var(--duration-exit);
+  --duration-glide: 700ms;
+  --duration-peel: 380ms;
+  --duration-release: 380ms;
+
+  /* Without overlay, a closing dialog leaves the top layer at once and fades out inside the page */
+  @supports not (overlay: auto) {
+    --duration-dialog-exit: 0s;
+  }
+
+  /* Chosen elements and gables opt out of forced colors, there the app's own ink could match the page */
+  @media (forced-colors: active) {
+    --focus-ring: CanvasText;
+    --gable-line: CanvasText;
+  }
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(
+    0,
+    0.115,
+    0.35,
+    0.592,
+    0.788,
+    0.922,
+    1,
+    1.037,
+    1.046,
+    1.041,
+    1.03,
+    1.019,
+    1
+  );
+}

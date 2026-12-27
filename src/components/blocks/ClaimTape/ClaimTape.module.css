@@ -1,0 +1,174 @@
+@property --tape-reveal {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+.claimTape {
+  display: inline-grid;
+  align-self: flex-start;
+}
+
+.covered,
+.tape {
+  grid-area: 1 / 1;
+}
+
+.covered {
+  rotate: -2deg;
+  animation: uncover 400ms ease-in-out 260ms both;
+
+  /* Must still animate: ClaimTape removes it on animationend */
+  @media (prefers-reduced-motion: reduce) {
+    animation: uncover var(--duration-exit) linear both;
+  }
+}
+
+.tape {
+  display: inline-grid;
+  rotate: -2deg;
+  transform-origin: left center;
+
+  &[data-entrance='stick'] {
+    animation:
+      move var(--duration-slow) var(--ease-out) both,
+      stick 480ms cubic-bezier(0.25, 0.4, 0.35, 1) 180ms both,
+      press 180ms ease-out 620ms both;
+
+    /* Must still animate: TodoRow waits for animationend */
+    @media (prefers-reduced-motion: reduce) {
+      animation: appear var(--duration-exit) linear both;
+    }
+  }
+
+  /* Reduced motion fades the tape. It must still animate, onPeeled waits for the end */
+  &[data-exit='peel'] {
+    animation: peel var(--duration-peel) both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: uncover var(--duration-exit) linear both;
+    }
+  }
+}
+
+.stuck,
+.lifted {
+  grid-area: 1 / 1;
+}
+
+.stuck {
+  .tape:is([data-entrance='stick'], [data-exit='peel']) & {
+    clip-path: inset(
+      calc(-1 * var(--space-xs)) calc(100% - var(--tape-reveal)) calc(-1 * var(--space-xs))
+        calc(-1 * var(--space-xs))
+    );
+  }
+}
+
+.lifted {
+  translate: 0 -1px;
+  rotate: -3deg;
+  scale: 1.02;
+  transform-origin: var(--tape-reveal) 100%;
+  filter: drop-shadow(0 var(--lift-m) 0 var(--paper-tape-shadow));
+  clip-path: inset(
+    calc(-1 * var(--space-m)) calc(-1 * var(--space-m)) calc(-1 * var(--space-m)) var(--tape-reveal)
+  );
+}
+
+.strip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-s);
+  background: var(--paper-tape);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--space-xs)) 25%,
+    100% 50%,
+    calc(100% - var(--space-xs)) 75%,
+    100% 100%,
+    0 100%,
+    var(--space-xs) 75%,
+    0 50%,
+    var(--space-xs) 25%
+  );
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes uncover {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes move {
+  0% {
+    opacity: 0;
+    transform: translate(var(--space-xs), calc(-1 * var(--space-m))) rotate(-3deg) scale(1.08);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes stick {
+  from {
+    --tape-reveal: 0%;
+  }
+
+  to {
+    --tape-reveal: 100%;
+  }
+}
+
+@keyframes peel {
+  0% {
+    --tape-reveal: 100%;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.6);
+  }
+
+  37% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: var(--ease-in);
+  }
+
+  58% {
+    --tape-reveal: 0%;
+  }
+
+  100% {
+    --tape-reveal: 0%;
+    opacity: 0;
+    transform: translate(var(--space-xs), calc(-1 * var(--space-m))) rotate(-4deg) scale(1.08);
+  }
+}
+
+@keyframes press {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  35% {
+    scale: 0.985;
+  }
+}

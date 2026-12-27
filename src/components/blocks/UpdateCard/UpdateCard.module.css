@@ -1,0 +1,27 @@
+.install {
+  composes: group from '../../../styles/release.module.css';
+
+  padding-block-start: var(--space-l);
+  border-block-start: var(--border-width) solid var(--divider);
+}
+
+.link {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  min-block-size: var(--tap-target);
+  color: var(--accent-text);
+  font-size: var(--text-s);
+  font-weight: var(--weight-heavy);
+}
+
+.ordered {
+  composes: items from '../../../styles/release.module.css';
+
+  margin-block-end: var(--space-s);
+}
+
+/* On the items, because the composed list-style from release.module.css comes later in the build */
+.ordered > li {
+  list-style-type: decimal;
+}

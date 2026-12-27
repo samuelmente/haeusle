@@ -1,0 +1,14 @@
+.row {
+  composes: dividedRow from '../../../styles/rows.module.css';
+}
+
+.name {
+  composes: title from '../../../styles/rows.module.css';
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.count {
+  composes: detail from '../../../styles/rows.module.css';
+  flex: none;
+}

@@ -1,0 +1,45 @@
+.shape {
+  --bin-shape-body: var(--bin-grey);
+  --bin-shape-side: var(--bin-grey-side);
+  --bin-shape-lid: var(--bin-grey-lid);
+
+  &[data-color='brown'] {
+    --bin-shape-body: var(--bin-brown);
+    --bin-shape-side: var(--bin-brown-side);
+    --bin-shape-lid: var(--bin-brown-lid);
+  }
+
+  &[data-color='blue'] {
+    --bin-shape-body: var(--bin-blue);
+    --bin-shape-side: var(--bin-blue-side);
+    --bin-shape-lid: var(--bin-blue-lid);
+  }
+
+  &[data-color='yellow'] {
+    --bin-shape-body: var(--bin-yellow);
+    --bin-shape-side: var(--bin-yellow-side);
+    --bin-shape-lid: var(--bin-yellow-lid);
+  }
+
+  &[data-color='green'] {
+    --bin-shape-body: var(--bin-green);
+    --bin-shape-side: var(--bin-green-side);
+    --bin-shape-lid: var(--bin-green-lid);
+  }
+}
+
+.body {
+  fill: var(--bin-shape-body);
+}
+
+.side {
+  fill: var(--bin-shape-side);
+}
+
+.lid {
+  fill: var(--bin-shape-lid);
+}
+
+.wheel {
+  fill: var(--bin-wheel);
+}

@@ -1,0 +1,58 @@
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tap-target), 1fr));
+  gap: var(--space-s);
+
+  &[data-columns='fixed'] {
+    grid-template-columns: repeat(var(--tile-choice-columns), minmax(0, 1fr));
+  }
+}
+
+.tile {
+  composes: tile from '../../../styles/inputs.module.css';
+
+  /* The image fills the tile, a chosen one only sits in its edge */
+  &[data-look='bare'] {
+    padding: 0;
+    border-color: var(--line-filled);
+  }
+
+  /* Same frame as IconTile, wider only to fill the row */
+  &[data-look='icon'] {
+    --focus-lift-edge: var(--lift-xs);
+    --chosen-depth: var(--lift-xs);
+
+    justify-content: center;
+    block-size: var(--tap-target);
+    padding: 0;
+    box-shadow: var(--edge-xs);
+
+    &:active {
+      translate: 0 var(--lift-xs);
+    }
+  }
+}
+
+.input {
+  composes: tileInput from '../../../styles/inputs.module.css';
+}
+
+.image {
+  display: flex;
+
+  /* The light idle fill would stand out on the ink of a chosen tile */
+  .tile:has(:checked) & [data-tone='idle'] {
+    --icon-fill: transparent;
+  }
+
+  .tile[data-look='bare'] & {
+    align-self: stretch;
+    block-size: var(--tap-target);
+  }
+}

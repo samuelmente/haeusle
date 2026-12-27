@@ -1,0 +1,15 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-inline-size: var(--content-width);
+
+  &[data-align='start'] {
+    align-items: flex-start;
+  }
+
+  &[data-width='wide'] {
+    container: page / inline-size;
+    max-inline-size: var(--wide-content-width);
+  }
+}

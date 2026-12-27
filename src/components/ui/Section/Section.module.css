@@ -1,0 +1,55 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+
+  /* On top of the gap of the page, so a title sits closer to its own rows than to what is above */
+  :not(header, hr) + & {
+    margin-block-start: var(--space-s);
+  }
+
+  &[data-align='start'] {
+    align-items: flex-start;
+  }
+
+  &[data-spacing='small'] {
+    gap: var(--space-s);
+  }
+
+  &[data-spacing='large'] {
+    gap: var(--space-xl);
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-s);
+
+  .section[data-head='center'] & {
+    align-items: center;
+  }
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.note {
+  composes: detail from '../../../styles/rows.module.css';
+}
+
+/* Keeps the full tap target but adds no height, baseline alignment still places it */
+.action {
+  .section[data-head='baseline'] & {
+    margin-block: calc(var(--tap-target) / -2);
+  }
+}

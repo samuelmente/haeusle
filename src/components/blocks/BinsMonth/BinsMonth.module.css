@@ -1,0 +1,139 @@
+.turn {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: var(--space-xs);
+}
+
+.weekday {
+  padding-block: var(--space-xs);
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  text-align: center;
+}
+
+.cell {
+  --bins-month-text: var(--ink);
+
+  display: flex;
+  justify-content: center;
+
+  &[data-past='true'] {
+    --bins-month-text: var(--muted);
+  }
+}
+
+.day {
+  --bins-month-fill: transparent;
+  --bins-month-line: transparent;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-inline-size: var(--tap-target);
+  min-block-size: var(--tap-target);
+  padding: var(--space-xs) 0;
+  border: var(--border-width) solid var(--bins-month-line);
+  border-radius: var(--radius-m);
+  background: var(--bins-month-fill);
+  color: var(--bins-month-text);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+
+  /* Forced colors make a transparent border visible */
+  @media (forced-colors: active) {
+    --bins-month-line: Canvas;
+  }
+
+  /* :where adds no specificity, so the selected day below still wins when it is today */
+  :where(.cell[data-today='true']) & {
+    --bins-month-line: var(--line);
+  }
+
+  &[aria-pressed='true'] {
+    --bins-month-fill: var(--ink);
+    --bins-month-line: var(--ink);
+    --bins-month-text: var(--ink-inverse);
+
+    @media (forced-colors: active) {
+      --bins-month-fill: Highlight;
+      --bins-month-line: transparent;
+      --bins-month-text: HighlightText;
+
+      forced-color-adjust: none;
+    }
+  }
+}
+
+.marks {
+  display: flex;
+  gap: var(--space-2xs);
+  min-block-size: calc(var(--mark-size) * 1.2);
+}
+
+.mark {
+  composes: gable from '../../../styles/marks.module.css';
+  --gable-fill: var(--bin-grey);
+
+  flex-shrink: 0;
+  inline-size: var(--mark-size);
+  block-size: var(--mark-size);
+
+  .day[aria-pressed='true'] & {
+    --gable-line: light-dark(var(--ink-inverse), transparent);
+
+    inline-size: calc(var(--mark-size) * 1.2);
+    block-size: calc(var(--mark-size) * 1.2);
+
+    @media (forced-colors: active) {
+      --gable-line: HighlightText;
+    }
+  }
+
+  &[data-color='brown'] {
+    --gable-fill: var(--bin-brown);
+  }
+
+  &[data-color='blue'] {
+    --gable-fill: var(--bin-blue);
+  }
+
+  &[data-color='yellow'] {
+    --gable-fill: var(--bin-yellow);
+  }
+
+  &[data-color='green'] {
+    --gable-fill: var(--bin-green);
+  }
+}
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-m);
+  margin: var(--space-s) 0 0;
+  padding: var(--space-m) var(--space-s) var(--space-xs);
+  border-block-start: var(--border-width) solid var(--divider);
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+}
+
+.detailDay {
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+}
+
+.detailBin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+}
