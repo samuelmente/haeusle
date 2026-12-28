@@ -28,13 +28,10 @@
 }
 
 .copied {
+  composes: verbatim from '../../styles/marks.module.css';
+
   padding: var(--space-m);
   border: var(--border-width) solid var(--line);
   border-radius: var(--radius-m);
   background: var(--bg);
-  font-family: var(--font-mono);
-  font-size: var(--text-s);
-  line-height: var(--leading-normal);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }

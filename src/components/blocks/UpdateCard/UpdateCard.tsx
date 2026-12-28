@@ -85,18 +85,17 @@ export function UpdateCard({ version, running, checked, path }: UpdateCardProps)
           {path.known && (
             <>
               <p className={release.detail}>
-                Auf dem Server im Ordner von Häusle, nacheinander. Eigene Anpassungen gehören in
-                compose.override.yaml und .env:
+                Auf dem Server im Ordner von Häusle. Eigene Anpassungen gehören in
+                compose.override.yaml und .env, compose.yaml wird ersetzt:
               </p>
-              {updateCommands(version).map((command) => (
-                <CopyField key={command.label} {...command} labelDisplay="hidden" />
-              ))}
+              <CopyField
+                label="Update-Befehle"
+                value={updateCommands(version)}
+                labelDisplay="hidden"
+              />
               <p className={release.detail}>
-                Scheitert ein Befehl, ändern die folgenden nichts. Erst der letzte ersetzt
-                compose.yaml und behält die bisherige als compose.previous.yaml. Startet die App
-                danach nicht, den letzten Befehl wiederholen. Hilft das nicht, steht in der
-                Anleitung oben, wie es mit einem korrigierten Release oder zurück zum alten Stand
-                geht.
+                Zeigt eine Zeile einen Fehler, führ alles noch einmal aus. Startet Häusle danach
+                nicht, hilft die Anleitung oben.
               </p>
             </>
           )}

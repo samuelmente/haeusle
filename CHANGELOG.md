@@ -4,6 +4,16 @@ Was sich in Häusle ändert, für alle, die die App nutzen. Unter Vor dem Update
 
 ## Unveröffentlicht
 
+## 0.1.2
+
+### Neu
+
+- Die Anleitung zum Betrieb erklärt jetzt auch das Update auf TrueNAS
+
+### Geändert
+
+- Kleine Updates der Pakete, auf denen Häusle aufbaut
+
 ## 0.1.1
 
 ### Neu

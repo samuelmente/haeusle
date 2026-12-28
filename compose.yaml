@@ -1,7 +1,7 @@
 services:
   pocketbase:
     init: true
-    image: ghcr.io/samuelmente/haeusle-app:0.1.1
+    image: ghcr.io/samuelmente/haeusle-app:0.1.2
     restart: always
     logging:
       driver: json-file
@@ -26,7 +26,7 @@ services:
       start_period: 15s
 
   jobs:
-    image: ghcr.io/samuelmente/haeusle-app-jobs:0.1.1
+    image: ghcr.io/samuelmente/haeusle-app-jobs:0.1.2
     restart: always
     logging:
       driver: json-file

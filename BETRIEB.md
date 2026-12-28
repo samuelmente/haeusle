@@ -14,18 +14,19 @@ Alle Befehle gibst du auf dem Server in dem Ordner ein, in dem deine `compose.ya
 
 ## Update
 
-Gibt es eine neue Version, zeigt die App in den Einstellungen eine Karte mit den Änderungen und drei Befehlen.
+Gibt es eine neue Version, zeigt die App in den Einstellungen eine Karte mit den Änderungen und den Befehlen.
 
 1. Lies auf der Karte, was vor dem Update zu tun ist
 2. Erstelle eine [vollständige Sicherung](#vollständige-sicherung)
-3. Führe die drei Befehle nacheinander aus
+3. Kopier die Befehle in einem Block und führe sie aus
 
-Der erste Befehl holt die neue `compose.yaml`, der zweite prüft sie und lädt die neue Version. Erst der dritte ersetzt deine bisherige Datei und startet neu, die alte bleibt als `compose.previous.yaml` liegen. Du kannst Versionen überspringen, die Karte sammelt dann die Schritte aller Versionen dazwischen.
+Läuft Häusle als App in TrueNAS, nimm stattdessen [Update auf TrueNAS](#update-auf-truenas).
+
+Die Befehle holen die neue `compose.yaml`, laden die neue Version und starten neu. Deine bisherige `compose.yaml` wird dabei ersetzt, eigene Änderungen gehören deshalb in `compose.override.yaml`. Du kannst Versionen überspringen, die Karte sammelt dann die Schritte aller Versionen dazwischen.
 
 Wenn etwas schiefgeht:
 
-- **Einer der ersten beiden Befehle scheitert:** Die alte Version läuft weiter. Behebe die Ursache und fang mit dem ersten Befehl neu an, ebenso wenn du zwischendurch `.env` oder `compose.override.yaml` geändert hast
-- **Der dritte Befehl scheitert beim Start:** Wiederhole ihn
+- **Eine Zeile zeigt einen Fehler:** Führ alles noch einmal aus. Lässt sich die neue Version nicht laden, bleibt Häusle nach der Sicherung angehalten. Soll erst wieder die alte Version laufen, hol `compose.yaml` aus der Sicherung zurück und starte mit `docker compose up -d`. Das gilt nur, wenn die neue Version noch nie gestartet ist
 - **Häusle startet trotzdem nicht:** Warte auf ein korrigiertes Release und spiel es von Hand ein, deine Daten bleiben dabei erhalten. Lief die App zwischendurch schon, mach vorher eine neue Sicherung. Zur alten Version kommst du nur über [Zurück zu einer Sicherung](#zurück-zu-einer-sicherung)
 
 ### Update von Hand
@@ -38,15 +39,36 @@ Das brauchst du, wenn die Karte fehlt, keine Befehle zeigt oder die App nicht me
 
    ```sh
    version=0.2.0
-   curl -fsSL -o compose.next.yaml "https://raw.githubusercontent.com/samuelmente/haeusle/v$version/compose.yaml" &&
-     set -- -f compose.next.yaml &&
-     { [ ! -e compose.override.yaml ] || set -- "$@" -f compose.override.yaml; } &&
-     docker compose "$@" config --quiet &&
-     docker compose "$@" pull &&
-     mv compose.next.yaml compose.yaml &&
-     rm -f compose.checked.yaml &&
-     docker compose up -d
+   curl -fsSLO "https://raw.githubusercontent.com/samuelmente/haeusle/v$version/compose.yaml" &&
+   docker compose pull &&
+   docker compose up -d
    ```
+
+### Update auf TrueNAS
+
+Das gilt, wenn du Häusle dort über „Install via YAML“ angelegt hast. TrueNAS verwaltet die YAML dann selbst, die Befehle von der Karte passen nicht.
+
+1. Lies auf der Karte oder unter [Releases](https://github.com/samuelmente/haeusle/releases) bei jeder Version nach deiner, was vor dem Update zu tun ist. Was dort für die `.env` steht, trägst du in der YAML bei beiden Diensten unter `environment` ein
+2. Halte die App in TrueNAS an
+3. Kopier die ganze YAML der App in eine Datei und sichere deine Daten. Setz bei `data=` den Ordner ein, der in der YAML vor `:/pb/pb_data` steht, und mach erst weiter, wenn der Befehl ohne Fehler durchläuft:
+
+   ```sh
+   data='<Pfad zu pb_data>'
+   sudo cp -a "${data%/}" "${data%/}-$(date +%F-%H%M%S)"
+   ```
+
+   Beides enthält Zugangsdaten. Leg es an einen Ort, an den nur du kommst
+
+4. Bearbeite die App und setz in beiden `image`-Zeilen dieselbe neue Version ein. Mehr änderst du nur, wenn es auf der Karte unter „Vorher von Hand“ oder im Release unter „Vor dem Update“ steht
+5. Speicher und starte die App, falls sie nicht von selbst startet
+
+Lässt sich die neue Version nicht laden, setz die alte YAML wieder ein. Ist die neue Version schon einmal gestartet, brauchst du auch die alten Daten. Was seit der Sicherung dazukam, geht dabei verloren:
+
+1. Halte die App an und benenne den jetzigen Ordner `pb_data` um
+2. Kopier die Sicherung mit `sudo cp -a` unter dem alten Namen zurück
+3. Setz die alte YAML ein und starte die App
+
+Ein `latest` gibt es bei Häusle nicht. So siehst du vor jedem Update, was von Hand zu tun ist.
 
 ## Sicherung und Wiederherstellung
 
@@ -101,7 +123,7 @@ Hast du den Datenordner verschoben, nimm überall statt `pb_data` den Pfad aus d
 2. Benenne `pb_data` um und hol die gesicherten Daten zurück:
    - **Aus einer vollständigen Sicherung:** Kopier den Ordner `pb_data` mit `sudo cp -a` zurück
    - **Aus einem ZIP:** Leg einen leeren Ordner `pb_data` an und entpack das ZIP hinein. Die ZIPs vom Server liegen jetzt im umbenannten Ordner unter `backups`
-3. Hol auch `compose.yaml` und `.env` aus dieser Zeit zurück, im ZIP sind sie nicht enthalten. Mach dasselbe mit `compose.override.yaml`. Gab es damals keine, entferne die jetzige. Entferne auch `compose.checked.yaml`, falls vorhanden
+3. Hol auch `compose.yaml` und `.env` aus dieser Zeit zurück, im ZIP sind sie nicht enthalten. Mach dasselbe mit `compose.override.yaml`. Gab es damals keine, entferne die jetzige
 4. Starte mit `docker compose up -d`
 5. Melde dich an, sieh dir ein paar Einträge an und ändere etwas. Behalte die Sicherung, bis alles passt
 

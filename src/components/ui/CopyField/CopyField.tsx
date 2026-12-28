@@ -11,7 +11,13 @@ type CopyFieldProps = {
 
 type Outcome = 'copied' | 'failed'
 
-const messages = { copied: 'Kopiert', failed: 'Nicht kopiert' } as const
+const texts = [
+  { shownFor: null, text: 'Kopieren' },
+  { shownFor: 'copied', text: 'Kopiert' },
+  { shownFor: 'failed', text: 'Fehler' },
+] as const
+
+const announcements = { copied: 'kopiert', failed: 'nicht kopiert' } as const
 
 export function CopyField({ label, value, labelDisplay = 'visible' }: CopyFieldProps) {
   const [outcome, setOutcome] = useState<Outcome | null>(null)
@@ -37,7 +43,7 @@ export function CopyField({ label, value, labelDisplay = 'visible' }: CopyFieldP
           onClick={() => {
             const report = (next: Outcome) => {
               setOutcome(next)
-              document.ariaNotify(`${label} ${messages[next].toLowerCase()}`)
+              document.ariaNotify(`${label} ${announcements[next]}`)
             }
             navigator.clipboard.writeText(value).then(
               () => report('copied'),
@@ -45,7 +51,13 @@ export function CopyField({ label, value, labelDisplay = 'visible' }: CopyFieldP
             )
           }}
         >
-          {outcome === null ? 'Kopieren' : messages[outcome]}
+          <span className={styles.texts}>
+            {texts.map(({ shownFor, text }) => (
+              <span key={text} data-shown={shownFor === outcome}>
+                {text}
+              </span>
+            ))}
+          </span>
         </Button>
       </div>
     </div>

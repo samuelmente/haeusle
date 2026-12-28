@@ -4,17 +4,17 @@ The images of Häusle contain the following software of others.
 
 ## Packages from npm
 
-### @fontsource-variable/bricolage-grotesque 5.3.2
+### @fontsource-variable/bricolage-grotesque 6.0.1
 
 License: OFL-1.1  
-Source: https://www.npmjs.com/package/@fontsource-variable/bricolage-grotesque/v/5.3.2
+Source: https://www.npmjs.com/package/@fontsource-variable/bricolage-grotesque/v/6.0.1
 
 ```text
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
@@ -30,7 +30,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
+fonts, including any derivative works, can be bundled, embedded, 
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -105,13 +105,13 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-### @fontsource-variable/figtree 5.3.1
+### @fontsource-variable/figtree 6.0.0
 
 License: OFL-1.1  
-Source: https://www.npmjs.com/package/@fontsource-variable/figtree/v/5.3.1
+Source: https://www.npmjs.com/package/@fontsource-variable/figtree/v/6.0.0
 
 ```text
-Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) Figtree-Italic[wght].ttf: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -131,7 +131,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
+fonts, including any derivative works, can be bundled, embedded, 
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -264,10 +264,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @tanstack/query-async-storage-persister 5.108.9
+### @tanstack/query-async-storage-persister 5.109.0
 
 License: MIT  
-Source: https://www.npmjs.com/package/@tanstack/query-async-storage-persister/v/5.108.9
+Source: https://www.npmjs.com/package/@tanstack/query-async-storage-persister/v/5.109.0
 
 ```text
 MIT License
@@ -293,10 +293,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @tanstack/query-core 5.108.9
+### @tanstack/query-core 5.109.0
 
 License: MIT  
-Source: https://www.npmjs.com/package/@tanstack/query-core/v/5.108.9
+Source: https://www.npmjs.com/package/@tanstack/query-core/v/5.109.0
 
 ```text
 MIT License
@@ -322,10 +322,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @tanstack/query-persist-client-core 5.108.9
+### @tanstack/query-persist-client-core 5.109.0
 
 License: MIT  
-Source: https://www.npmjs.com/package/@tanstack/query-persist-client-core/v/5.108.9
+Source: https://www.npmjs.com/package/@tanstack/query-persist-client-core/v/5.109.0
 
 ```text
 MIT License
@@ -351,10 +351,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @tanstack/react-query 5.108.9
+### @tanstack/react-query 5.109.0
 
 License: MIT  
-Source: https://www.npmjs.com/package/@tanstack/react-query/v/5.108.9
+Source: https://www.npmjs.com/package/@tanstack/react-query/v/5.109.0
 
 ```text
 MIT License
@@ -438,10 +438,10 @@ Source: https://www.npmjs.com/package/@types/react-dom/v/19.3.0
     SOFTWARE
 ```
 
-### agent-base 9.0.0
+### agent-base 9.0.1
 
 License: MIT  
-Source: https://www.npmjs.com/package/agent-base/v/9.0.0
+Source: https://www.npmjs.com/package/agent-base/v/9.0.1
 
 ```text
 (The MIT License)
@@ -1070,10 +1070,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### https-proxy-agent 9.1.0
+### https-proxy-agent 9.1.1
 
 License: MIT  
-Source: https://www.npmjs.com/package/https-proxy-agent/v/9.1.0
+Source: https://www.npmjs.com/package/https-proxy-agent/v/9.1.1
 
 ```text
 (The MIT License)
@@ -1246,10 +1246,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### node-html-parser 9.0.23
+### node-html-parser 9.0.24
 
 License: MIT  
-Source: https://www.npmjs.com/package/node-html-parser/v/9.0.23
+Source: https://www.npmjs.com/package/node-html-parser/v/9.0.24
 
 ```text
 Copyright 2019 Tao Qiufeng
@@ -1305,33 +1305,34 @@ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### proxy-agent-negotiate 1.1.0
+### proxy-agent-negotiate 1.1.1
 
 License: MIT  
-Source: https://www.npmjs.com/package/proxy-agent-negotiate/v/1.1.0
+Source: https://www.npmjs.com/package/proxy-agent-negotiate/v/1.1.1
 
 ```text
-MIT License
+(The MIT License)
 
-Copyright (c) Nathan Rajlich
+Copyright (c) 2026 Nathan Rajlich <nathan@tootallnate.net>
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 ### react 19.3.1
@@ -1423,10 +1424,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### rolldown 1.5.1
+### rolldown 1.6.0
 
 License: MIT  
-Source: https://www.npmjs.com/package/rolldown/v/1.5.1
+Source: https://www.npmjs.com/package/rolldown/v/1.6.0
 
 ```text
 MIT License
@@ -1579,10 +1580,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### vite 8.4.5
+### vite 8.4.6
 
 License: MIT  
-Source: https://www.npmjs.com/package/vite/v/8.4.5
+Source: https://www.npmjs.com/package/vite/v/8.4.6
 
 ```text
 Vite is released under the MIT license:

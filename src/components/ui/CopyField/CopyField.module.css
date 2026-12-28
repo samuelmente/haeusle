@@ -23,11 +23,23 @@
 }
 
 .value {
+  composes: verbatim from '../../../styles/marks.module.css';
+
   flex-grow: 1;
   min-inline-size: 0;
   padding-block: var(--space-m);
-  font-family: var(--font-mono);
-  font-size: var(--text-s);
-  line-height: var(--leading-normal);
-  overflow-wrap: anywhere;
+}
+
+/* All texts share one cell, so the button is as wide as the longest and the code never wraps anew */
+.texts {
+  display: grid;
+  justify-items: end;
+
+  & > * {
+    grid-area: 1 / 1;
+  }
+
+  & > [data-shown='false'] {
+    visibility: hidden;
+  }
 }

@@ -690,7 +690,11 @@ function CopyFieldDemo() {
   return (
     <GallerySection name="CopyField">
       <CopyField label="Kennung" value="ipad-kueche-7f3a@haeusle.local" />
-      <CopyField label="Neu starten" value="docker compose up -d" labelDisplay="hidden" />
+      <CopyField
+        label="Neu starten"
+        value={'docker compose pull\ndocker compose up -d'}
+        labelDisplay="hidden"
+      />
     </GallerySection>
   )
 }

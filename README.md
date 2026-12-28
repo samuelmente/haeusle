@@ -66,7 +66,7 @@ Die Befehle gibst du auf dem Server ein. Meldet Docker fehlende Rechte, wechsle 
 Leg einen Ordner an und lade die beiden Dateien, die Häusle braucht. `compose.yaml` sagt Docker, was es starten soll, `.env` enthält deine Einstellungen. Setz in der ersten Zeile die neueste Version von der Seite [Releases](https://github.com/samuelmente/haeusle/releases) ein:
 
 ```sh
-version=0.1.1
+version=0.1.2
 mkdir haeusle && cd haeusle
 curl -fsSLO "https://raw.githubusercontent.com/samuelmente/haeusle/v$version/compose.yaml"
 curl -fsSL -o .env "https://raw.githubusercontent.com/samuelmente/haeusle/v$version/.env.example"
