@@ -9,7 +9,7 @@
   color: var(--ink);
   font-size: var(--text-s);
   font-weight: var(--weight-bold);
-  line-height: var(--leading-none);
+  line-height: var(--leading-tight);
 
   /* The field inside needs z-index: 1 above this, or a tap lands on the label and misses it */
   &::after {

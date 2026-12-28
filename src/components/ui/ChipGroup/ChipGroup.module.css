@@ -6,6 +6,11 @@
 
 .legend {
   composes: legend from '../../../styles/inputs.module.css';
+  overflow-wrap: anywhere;
+
+  &[data-legend='title'] {
+    font-size: var(--text-m);
+  }
 }
 
 .chips {
@@ -35,6 +40,7 @@
   border: var(--border-width) solid var(--control-line);
   background: var(--surface);
   box-shadow: 0 var(--chip-lift) 0 var(--shadow);
+  overflow-wrap: anywhere;
   cursor: pointer;
 
   &:has(:checked:focus-visible) {

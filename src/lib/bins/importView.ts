@@ -30,6 +30,7 @@ export type ImportBinRow<Bin> = {
 export function importBinRows<Bin extends { id: string; name: string }>(
   pickups: readonly NewPickup[],
   bins: readonly Bin[],
+  newBinIds: ReadonlySet<string> = new Set(),
 ): ImportBinRow<Bin>[] {
   return bins.flatMap((bin) => {
     const dates = new Map<string, CalendarDay[]>()
@@ -40,7 +41,14 @@ export function importBinRows<Bin extends { id: string; name: string }>(
     }
     return [...dates]
       .toSorted(([a], [b]) => Number(b === bin.name) - Number(a === bin.name))
-      .map(([name, days]) => ({ bin, name, detail: pickupSpan(days) }))
+      .map(([name, days]) => ({
+        bin,
+        name,
+        detail:
+          newBinIds.has(bin.id) && name === bin.name
+            ? `Neue Tonne · ${pickupSpan(days)}`
+            : pickupSpan(days),
+      }))
   })
 }
 

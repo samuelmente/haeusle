@@ -1,14 +1,15 @@
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query'
 import type { BinsCardRow } from '@/lib/bins/cardRows'
-import type { NewPickup } from '@/lib/bins/ics'
+import type { NewPickup, TitleChoice } from '@/lib/bins/ics'
 import { isManualPickup, manualUid } from '@/lib/bins/manual'
 import { shownPickups } from '@/lib/bins/shown'
 import { missedPickups, takeAwayChanges } from '@/lib/bins/takeAway'
 import { localNoon, toCalendarDay, toStoredDate, type CalendarDay } from '@/lib/calendarDay'
 import { sortByName } from '@/lib/names'
+import { orEmpty, orNull } from '@/lib/recordFields'
 import { recentSince } from '@/lib/recent'
 import { useAuth } from './auth'
-import { pickupToRecord } from './binRecord'
+import { binToRecord, pickupToRecord } from './binRecord'
 import { collections } from './collections'
 import type { BinsColorOptions } from './pocketbase-types'
 import { pb } from './pocketbase'
@@ -42,11 +43,26 @@ export type Emptying = 'pickup' | 'take_away'
 
 export type BinChanges = Partial<Omit<Bin, 'id' | 'last_taken_at' | 'previous_taken_at'>>
 
+export function emptyBin(given: Pick<Bin, 'id' | 'name' | 'color'>): Bin {
+  return {
+    ...given,
+    size_l: null,
+    match_text: '',
+    interval_days: null,
+    last_taken_at: null,
+    previous_taken_at: null,
+    recurring_cost: null,
+  }
+}
+
 export const binsQuery = queryOptions({
   queryKey: collections.bins.queryKey,
   queryFn: collections.bins.list,
   select: sortByName,
 })
+
+// The list on screen can miss a bin that was saved just before the page was opened again
+export const loadBins = () => queryClient.fetchQuery({ ...binsQuery, staleTime: 0 })
 
 // Includes older pickups whose bins were never put back, pickupTasks needs them
 export const pickupsQuery = queryOptions({
@@ -73,18 +89,7 @@ export function useBins() {
     saveChanges([collections.bins.update(id, changes)])
 
   const addBin = (name: string) => {
-    const bin: Bin = {
-      id: newRecordId(),
-      name,
-      color: 'grey',
-      size_l: null,
-      match_text: '',
-      interval_days: null,
-      last_taken_at: null,
-      previous_taken_at: null,
-      recurring_cost: null,
-    }
-    saveChanges([collections.bins.create(bin)])
+    saveChanges([collections.bins.create(emptyBin({ id: newRecordId(), name, color: 'grey' }))])
   }
 
   return {
@@ -158,6 +163,60 @@ export function useBins() {
 export async function loadKnownUids(): Promise<Set<string>> {
   const records = await collections.bin_pickups.records.getFullList({ fields: 'ics_uid' })
   return new Set(records.map((record) => record.ics_uid))
+}
+
+export async function loadTitleChoices(): Promise<Map<string, TitleChoice>> {
+  const records = await pb.collection('bin_titles').getFullList()
+  return new Map(
+    records.map(({ title, bin, label }) => [title, { bin: orNull(bin), label: orNull(label) }]),
+  )
+}
+
+export type CalendarImport = {
+  newBins: readonly Bin[]
+  titles: readonly (TitleChoice & { title: string })[]
+  pickups: readonly NewPickup[]
+}
+
+// A new bin keeps its id over every try, so a second one finds what a lost answer had saved
+export async function importCalendar({ newBins, titles, pickups }: CalendarImport): Promise<void> {
+  try {
+    await saveBinsAndTitles(newBins, titles)
+  } finally {
+    if (newBins.length > 0) await queryClient.invalidateQueries({ queryKey: binsQuery.queryKey })
+  }
+  await importPickups(pickups)
+}
+
+async function saveBinsAndTitles(
+  newBins: CalendarImport['newBins'],
+  titles: CalendarImport['titles'],
+): Promise<void> {
+  if (newBins.length === 0 && titles.length === 0) return
+  const [savedBins, savedTitles] = await Promise.all([
+    pb.collection('bins').getFullList({ fields: 'id,name' }),
+    pb.collection('bin_titles').getFullList(),
+  ])
+  const binNames = new Map(savedBins.map(({ id, name }) => [id, name]))
+  const titleIds = new Map(savedTitles.map(({ title, id }) => [title, id]))
+  const batch = pb.createBatch()
+  // The index checks each write, so a name one bin passes on to another has to be free first
+  for (const { id, name } of newBins) {
+    if (binNames.has(id) && binNames.get(id) !== name)
+      batch.collection('bins').update(id, { name: id })
+  }
+  for (const { id, ...bin } of newBins) {
+    // Only what the import asks for, the rest can have changed since
+    if (binNames.has(id)) batch.collection('bins').update(id, { name: bin.name, color: bin.color })
+    else batch.collection('bins').create({ id, ...binToRecord(bin) })
+  }
+  for (const { title, bin, label } of titles) {
+    const body = { title, bin: orEmpty(bin), label: orEmpty(label) }
+    const id = titleIds.get(title)
+    if (id === undefined) batch.collection('bin_titles').create(body)
+    else batch.collection('bin_titles').update(id, body)
+  }
+  await batch.send()
 }
 
 // Must match the batch and the bin_pickups:create rate limit migrations

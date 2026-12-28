@@ -41,6 +41,46 @@
   }
 }
 
+.assigned {
+  composes: disclosure from '../../styles/disclosure.module.css';
+}
+
+.summary {
+  composes: summary from '../../styles/disclosure.module.css';
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-block-size: var(--tap-target);
+  font-weight: var(--weight-bold);
+}
+
+.toggle {
+  font-size: var(--text-s);
+  text-decoration-line: underline;
+}
+
+.show {
+  .assigned[open] & {
+    display: none;
+  }
+}
+
+.hide {
+  .assigned:not([open]) & {
+    display: none;
+  }
+}
+
+/* The opened content clips, so the last card needs room for its edge */
+.assignedTitles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block: var(--space-s);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

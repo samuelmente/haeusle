@@ -146,8 +146,8 @@ function BinDetail({ id }: { id: string }) {
           maxLength={binLimits.match_text}
           hint={
             bin.match_text === ''
-              ? 'Ohne Erkennung bekommt die Tonne beim Import keine Termine.'
-              : `Der Import gibt dieser Tonne jeden Termin, in dessen Titel „${bin.match_text}“ steht.`
+              ? 'Ohne Erkennung bekommt die Tonne beim Import nur Titel, die du ihr dort gibst.'
+              : `Der Import gibt dieser Tonne jeden Titel, in dem „${bin.match_text}“ steht, außer du ordnest ihn dort anders zu.`
           }
           value={bin.match_text}
           onCommit={(match_text) => updateBin(bin.id, { match_text })}

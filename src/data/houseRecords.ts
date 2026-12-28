@@ -3,6 +3,7 @@ import type { Collections, CollectionResponses, TypedPocketBase } from './pocket
 
 const exportedCollections = [
   'bin_pickups',
+  'bin_titles',
   'bins',
   'floors',
   'projects',

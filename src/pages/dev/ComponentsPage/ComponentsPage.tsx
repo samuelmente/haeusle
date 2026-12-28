@@ -9,7 +9,7 @@ import { cardEdges, cardPaddings, cardTones } from '@/components/ui/Card/Card.va
 import { Checkbox } from '@/components/ui/Checkbox/Checkbox'
 import { checkboxEdges } from '@/components/ui/Checkbox/Checkbox.variants'
 import { ChipGroup } from '@/components/ui/ChipGroup/ChipGroup'
-import { chipGroupLayouts } from '@/components/ui/ChipGroup/ChipGroup.variants'
+import { chipGroupLayouts, chipGroupLegends } from '@/components/ui/ChipGroup/ChipGroup.variants'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog/ConfirmDialog'
 import { ControlRow } from '@/components/ui/ControlRow/ControlRow'
 import { CopyField } from '@/components/ui/CopyField/CopyField'
@@ -210,6 +210,7 @@ function AddChipDemo() {
             onAdd={(text) => setTexts(texts.includes(text) ? texts : [...texts, text])}
           />
         }
+        last={{ value: 'last', label: 'last' }}
       />
     </GallerySection>
   )
@@ -419,7 +420,7 @@ function ChipGroupDemo() {
           layout={layout}
         />
       ))}
-      {legendDisplays.map((legend) => (
+      {chipGroupLegends.map((legend) => (
         <ChipGroup
           key={legend}
           label={`Legende ${legend}`}

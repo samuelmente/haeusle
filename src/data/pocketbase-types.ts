@@ -13,6 +13,7 @@ export const Collections = {
 	Superusers: "_superusers",
 	BackupStatus: "backup_status",
 	BinPickups: "bin_pickups",
+	BinTitles: "bin_titles",
 	Bins: "bins",
 	Floors: "floors",
 	Projects: "projects",
@@ -139,6 +140,15 @@ export type BinPickupsRecord = {
 	put_back_by?: RecordIdString
 	put_out_at?: IsoDateString
 	put_out_by?: RecordIdString
+	updated: IsoAutoDateString
+}
+
+export type BinTitlesRecord = {
+	bin?: RecordIdString
+	created: IsoAutoDateString
+	id: string
+	label?: string
+	title?: string
 	updated: IsoAutoDateString
 }
 
@@ -746,6 +756,7 @@ export type OtpsResponse<Texpand = unknown> = Required<OtpsRecord> & BaseSystemF
 export type SuperusersResponse<Texpand = unknown> = Required<SuperusersRecord> & AuthSystemFields<Texpand>
 export type BackupStatusResponse<Texpand = unknown> = Required<BackupStatusRecord> & BaseSystemFields<Texpand>
 export type BinPickupsResponse<Texpand = unknown> = Required<BinPickupsRecord> & BaseSystemFields<Texpand>
+export type BinTitlesResponse<Texpand = unknown> = Required<BinTitlesRecord> & BaseSystemFields<Texpand>
 export type BinsResponse<Texpand = unknown> = Required<BinsRecord> & BaseSystemFields<Texpand>
 export type FloorsResponse<Texpand = unknown> = Required<FloorsRecord> & BaseSystemFields<Texpand>
 export type ProjectsResponse<Texpand = unknown> = Required<ProjectsRecord> & BaseSystemFields<Texpand>
@@ -775,6 +786,7 @@ export type CollectionRecords = {
 	_superusers: SuperusersRecord
 	backup_status: BackupStatusRecord
 	bin_pickups: BinPickupsRecord
+	bin_titles: BinTitlesRecord
 	bins: BinsRecord
 	floors: FloorsRecord
 	projects: ProjectsRecord
@@ -803,6 +815,7 @@ export type CollectionResponses = {
 	_superusers: SuperusersResponse
 	backup_status: BackupStatusResponse
 	bin_pickups: BinPickupsResponse
+	bin_titles: BinTitlesResponse
 	bins: BinsResponse
 	floors: FloorsResponse
 	projects: ProjectsResponse

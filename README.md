@@ -55,7 +55,7 @@ Damit dein Handy den Server erreicht, zu Hause und unterwegs, brauchst du Tailsc
 Nimm dir etwa eine Stunde Zeit. Du brauchst:
 
 - Einen Linux-Server, der immer läuft, etwa einen kleinen Rechner zu Hause
-- Docker mit Docker Compose. Falls dir das neu ist, hilft die [Einführung von Docker](https://docs.docker.com/get-started/)
+- Docker mit Docker Compose. Fehlt es noch, folge der [Anleitung von Docker](https://docs.docker.com/engine/install/) für dein Linux
 - Ein kostenloses Konto bei Tailscale, außer du nutzt einen eigenen Reverse Proxy
 - Ein iPhone oder iPad ab iOS 27, oder ein anderes Gerät mit aktuellem Chrome, Firefox oder Safari
 
@@ -66,7 +66,7 @@ Die Befehle gibst du auf dem Server ein. Meldet Docker fehlende Rechte, wechsle 
 Leg einen Ordner an und lade die beiden Dateien, die Häusle braucht. `compose.yaml` sagt Docker, was es starten soll, `.env` enthält deine Einstellungen. Setz in der ersten Zeile die neueste Version von der Seite [Releases](https://github.com/samuelmente/haeusle/releases) ein:
 
 ```sh
-version=0.1.0
+version=0.1.1
 mkdir haeusle && cd haeusle
 curl -fsSLO "https://raw.githubusercontent.com/samuelmente/haeusle/v$version/compose.yaml"
 curl -fsSL -o .env "https://raw.githubusercontent.com/samuelmente/haeusle/v$version/.env.example"
@@ -96,7 +96,7 @@ docker compose logs jobs
 Nach dem Start ist Häusle nur auf dem Server selbst erreichbar. Damit dein Handy es öffnen kann, braucht es eine Adresse mit HTTPS, auch zu Hause. Diese Anleitung nutzt dafür Tailscale. Wenn du lieber einen eigenen Reverse Proxy nutzt, lies [Netzwerk und HTTPS](BETRIEB.md#netzwerk-und-https) und mach danach mit Schritt 3 weiter.
 
 1. Installiere Tailscale auf dem Server und auf deinem Handy und melde beide mit demselben Konto an
-2. Schalte in der [Verwaltung von Tailscale](https://login.tailscale.com/admin/dns) unter DNS „HTTPS Certificates“ ein. Ohne HTTPS gibt es keine Mitteilungen
+2. Schalte in der [Verwaltung von Tailscale](https://login.tailscale.com/admin/dns) unter DNS „HTTPS Certificates“ ein. Ohne HTTPS gibt es keine Mitteilungen. Der Name deines Servers steht danach in einem öffentlichen Verzeichnis. Verrät er etwas über dich, ändere ihn vorher
 3. Gib Häusle auf dem Server frei:
 
    ```sh
@@ -120,7 +120,11 @@ docker compose logs pocketbase | grep einrichtung
 
 ### 4. Aufs Handy holen
 
-Öffne die Adresse auf dem iPhone in Safari und wähle über Teilen „Zum Home-Bildschirm“. Starte Häusle ab dann von dort, nur so kommen Mitteilungen an. Beim ersten Öffnen zeigt dir die App, was auf diesem Gerät noch fehlt.
+Öffne die Adresse auf dem iPhone in Safari und wähle über Teilen „Zum Home-Bildschirm“. Starte Häusle ab dann von dort, nur so kommen Mitteilungen an.
+
+Auf Android öffnest du die Adresse in Chrome, tippst neben der Adressleiste auf das Menü und wählst „Installieren“. Je nach Version steht der Punkt unter „Zum Startbildschirm hinzufügen“.
+
+Beim ersten Öffnen zeigt dir die App, was auf diesem Gerät noch fehlt.
 
 Wohnst du nicht allein und nutzt Tailscale, brauchen es auch die anderen auf ihren Geräten. Lade sie in der Verwaltung von Tailscale unter Users ein. Danach öffnen sie dieselbe Adresse und melden sich mit der E-Mail und dem Passwort an, die du ihnen in Häusle unter Einstellungen, Personen gegeben hast. Dann kann es losgehen.
 

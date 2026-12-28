@@ -6,18 +6,16 @@
 
     interpolate-size: allow-keywords;
     overflow: clip;
+    /* No content-visibility here: on opening its transition starts hidden, and showWrong could not focus a field inside */
     transition:
       block-size var(--duration-medium) var(--ease-out),
       opacity var(--duration-medium) linear,
-      translate var(--duration-medium) var(--ease-out),
-      content-visibility var(--duration-medium) allow-discrete;
+      translate var(--duration-medium) var(--ease-out);
 
     @media (prefers-reduced-motion: reduce) {
       --content-shift: 0px;
 
-      transition:
-        opacity var(--duration-medium) linear,
-        content-visibility var(--duration-medium) allow-discrete;
+      transition: opacity var(--duration-medium) linear;
     }
   }
 

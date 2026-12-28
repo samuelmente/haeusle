@@ -53,62 +53,91 @@ export type ImportBin = {
 
 export type NewPickup = NamedPickup & { ics_uid: string }
 
+// Without a bin the title is left out, without a label its pickups are named like the bin
+export type TitleChoice = {
+  bin: string | null
+  label: string | null
+}
+
+export type ImportTitle = {
+  title: string
+  dates: CalendarDay[]
+  choice: TitleChoice | null
+  suggestedLabel: string
+}
+
 export type ImportPlan = {
   pickups: NewPickup[]
   known: number
-  unmatched: UnmatchedTitle[]
+  titles: ImportTitle[]
 }
 
-type UnmatchedTitle = {
-  title: string
-  dates: CalendarDay[]
-}
+// Must match the bin_titles and bin_pickups migrations
+export const labelLimit = 100
 
 export function planImport(
   events: readonly IcsEvent[],
   bins: readonly ImportBin[],
   knownUids: ReadonlySet<string>,
   today: CalendarDay,
-  assigned: ReadonlyMap<string, string> = new Map(),
+  choices: ReadonlyMap<string, TitleChoice> = new Map(),
 ): ImportPlan {
-  // An empty match_text would match every title
-  const matchers = bins
-    .filter((bin) => bin.match_text !== '' && bin.interval_days === null)
-    .map((bin) => ({ id: bin.id, text: bin.match_text.toLowerCase() }))
-  const seen = new Set(knownUids)
+  const collected = bins.filter((bin) => bin.interval_days === null)
   const prefix = sharedStart([...new Set(events.map((event) => event.title))])
-  const unmatched = new Map<string, CalendarDay[]>()
+  const seen = new Set(knownUids)
+  const titles = new Map<string, ImportTitle>()
   const pickups: NewPickup[] = []
   let known = 0
   for (const event of events) {
-    const title = event.title.toLowerCase()
-    const matched = matchers.find((matcher) => title.includes(matcher.text))?.id
-    const bin = matched ?? assigned.get(event.title)
-    // Checked before bin: an event assigned by hand on the last import has no bin now
+    // A duplicate UID in one file would break the unique index
     if (seen.has(event.uid)) {
       known++
-    } else if (bin === undefined) {
-      unmatched.set(event.title, [...(unmatched.get(event.title) ?? []), event.date])
-    } else {
-      // A duplicate UID in one file would break the unique index
-      seen.add(event.uid)
-      const done = event.date < today ? localNoon(event.date) : null
-      pickups.push({
-        bin,
-        date: event.date,
-        ics_uid: event.uid,
-        label:
-          matched === undefined ? event.title.slice(prefix.length).trim() || event.title : null,
-        put_out_at: done,
-        put_back_at: done,
-      })
+      continue
     }
+    seen.add(event.uid)
+    const entry = titles.get(event.title) ?? {
+      title: event.title,
+      dates: [],
+      choice: choiceFor(event.title, collected, choices),
+      suggestedLabel: suggestLabel(event.title, prefix),
+    }
+    titles.set(event.title, entry)
+    entry.dates.push(event.date)
+    if (entry.choice === null || entry.choice.bin === null) continue
+    const done = event.date < today ? localNoon(event.date) : null
+    pickups.push({
+      bin: entry.choice.bin,
+      date: event.date,
+      ics_uid: event.uid,
+      label: entry.choice.label,
+      put_out_at: done,
+      put_back_at: done,
+    })
   }
-  return {
-    pickups,
-    known,
-    unmatched: [...unmatched].map(([title, dates]) => ({ title, dates })),
+  return { pickups, known, titles: [...titles.values()] }
+}
+
+function suggestLabel(title: string, prefix: string): string {
+  const name = title.slice(prefix.length).trim() || title.trim()
+  return name.slice(0, labelLimit).trim()
+}
+
+function choiceFor(
+  title: string,
+  bins: readonly ImportBin[],
+  choices: ReadonlyMap<string, TitleChoice>,
+): TitleChoice | null {
+  const choice = choices.get(title)
+  if (choice !== undefined) {
+    // The bin can be gone or taken away since, then the title needs a new choice
+    if (choice.bin !== null && !bins.some((bin) => bin.id === choice.bin)) return null
+    return { bin: choice.bin, label: choice.label || null }
   }
+  // An empty match_text would match every title
+  const matched = bins.find(
+    (bin) => bin.match_text !== '' && title.toLowerCase().includes(bin.match_text.toLowerCase()),
+  )
+  return matched === undefined ? null : { bin: matched.id, label: null }
 }
 
 function sharedStart(titles: readonly string[]): string {

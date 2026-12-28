@@ -1,7 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import { FieldNote } from '@/components/ui/FieldNote/FieldNote'
-import type { LegendDisplay } from '@/styles/legends'
-import type { ChipGroupLayout } from './ChipGroup.variants'
+import type { ChipGroupLayout, ChipGroupLegend } from './ChipGroup.variants'
 import styles from './ChipGroup.module.css'
 
 type ChipOption<T extends string | number> = {
@@ -18,11 +17,12 @@ type ChipGroupProps<T extends string | number> = {
   value: T | null
   onChange: (value: T) => void
   add?: ReactNode
+  last?: ChipOption<T>
   after?: ReactNode
   hint?: ReactNode
   error?: string
   layout?: ChipGroupLayout
-  legend?: LegendDisplay
+  legend?: ChipGroupLegend
 }
 
 export function ChipGroup<T extends string | number>({
@@ -32,6 +32,7 @@ export function ChipGroup<T extends string | number>({
   value,
   onChange,
   add,
+  last,
   after,
   hint,
   error,
@@ -46,6 +47,24 @@ export function ChipGroup<T extends string | number>({
     <Chip name={name} label={none.label} checked={value === null} onSelect={none.onSelect} />
   )
 
+  const optionChip = (option: ChipOption<T>) => (
+    <Chip
+      key={option.value}
+      name={name}
+      label={option.label}
+      count={option.count}
+      checked={option.value === value}
+      onSelect={() => onChange(option.value)}
+    >
+      {option.leading !== undefined && (
+        // The label names the chip, an avatar would read it twice
+        <span className={styles.leading} aria-hidden="true">
+          {option.leading}
+        </span>
+      )}
+    </Chip>
+  )
+
   return (
     <fieldset
       className={styles.group}
@@ -58,25 +77,10 @@ export function ChipGroup<T extends string | number>({
       <div className={styles.chips} data-layout={layout}>
         {/* A scrolling row would hide the way back to all at its far end */}
         {layout === 'scroll' && noneChip}
-        {options.map((option) => (
-          <Chip
-            key={option.value}
-            name={name}
-            label={option.label}
-            count={option.count}
-            checked={option.value === value}
-            onSelect={() => onChange(option.value)}
-          >
-            {option.leading !== undefined && (
-              // The label names the chip, an avatar would read it twice
-              <span className={styles.leading} aria-hidden="true">
-                {option.leading}
-              </span>
-            )}
-          </Chip>
-        ))}
+        {options.map(optionChip)}
         {layout === 'wrap' && noneChip}
         {add}
+        {last && optionChip(last)}
       </div>
       {after}
       <FieldNote id={hintId} kind="hint">

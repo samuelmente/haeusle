@@ -1,0 +1,51 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  /* Titles and names come from files of others, some without a place to break */
+  overflow-wrap: anywhere;
+}
+
+.newBin {
+  --new-bin-release: var(--duration-release);
+  --new-bin-release-ease: var(--ease-spring);
+
+  composes: chip from '../../../styles/chips.module.css';
+  border: var(--border-width) dashed var(--control-line);
+  background: none;
+  cursor: pointer;
+  transition: scale var(--new-bin-release) var(--new-bin-release-ease);
+
+  &:active {
+    --new-bin-release: var(--duration-fast);
+    --new-bin-release-ease: var(--ease-out);
+
+    scale: 0.97;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --new-bin-release: var(--duration-fast);
+    --new-bin-release-ease: var(--ease-out);
+  }
+}
+
+.newBinFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-block-start: var(--space-m);
+  border-block-start: var(--border-width) solid var(--divider);
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-m);
+}
+
+.nameText {
+  min-inline-size: 0;
+  color: var(--muted);
+  font-size: var(--text-s);
+}
